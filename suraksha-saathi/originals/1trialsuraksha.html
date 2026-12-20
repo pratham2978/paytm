@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suraksha Saathi – financial protection prototype</title>
+<meta name="claude:search" content="Interactive prototype of a consumer fraud-protection app: scam checks for messages, links, QR codes and screenshots with highlighted evidence, UPI payee verification, a simulated payment intervention with a protection receipt, recovery steps and complaint drafting after fraud, and a case and activity log. Supports light, dark and 12 Indian languages. All data is mock.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap">
+<style>
+:root{--bg:#F6F3EE;--sf:#FFFFFF;--sf2:#EEEAE2;--tx:#0B1F3F;--mu:#58657F;--bd:#DCD6CA;--pri:#0B5FD8;--ptx:#FFFFFF;--navy:#00296B;--stop:#C4262E;--care:#9A5700;--ok:#15704A;--r:8px;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1224;--sf:#101A33;--sf2:#16223F;--tx:#E9EFFA;--mu:#9AA8C7;--bd:#25335A;--pri:#5B9CFF;--ptx:#06122B;--navy:#0E2352;--stop:#FF7077;--care:#F2A33A;--ok:#4CC98A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1224;--sf:#101A33;--sf2:#16223F;--tx:#E9EFFA;--mu:#9AA8C7;--bd:#25335A;--pri:#5B9CFF;--ptx:#06122B;--navy:#0E2352;--stop:#FF7077;--care:#F2A33A;--ok:#4CC98A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 "DM Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Gurmukhi",system-ui,sans-serif;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.6rem,4.2vw,2.3rem);line-height:1.2;font-weight:700;letter-spacing:-.01em}h2{font-size:1.2rem;font-weight:700}h3{font-size:1rem;font-weight:700}
+a{color:var(--pri)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.app{display:grid;grid-template-columns:1fr;min-height:100vh}
+.side{display:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--bd)}
+.brand{font-weight:700;margin-right:auto;display:flex;align-items:center;gap:8px;min-width:0}.brand svg{width:26px;height:26px;color:var(--pri);flex:none}
+.brand small{display:block;font-weight:400;font-size:.72rem;color:var(--mu)}
+select,input,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;min-height:44px;max-width:100%}
+select{padding-right:4px}textarea{width:100%;min-height:130px;resize:vertical}input{width:100%}
+label{display:block;font-weight:500;font-size:.9rem;margin:0 0 6px}
+main{padding:20px 16px 110px;max-width:1040px;width:100%;margin:0 auto;outline:0}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bnav{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(3,1fr);background:var(--sf);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav a,.side a{color:var(--mu);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:.68rem;text-align:center;padding:4px 2px}
+.bnav a[aria-current=page]{color:var(--pri);font-weight:700;box-shadow:inset 0 3px 0 var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--r);border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}.btn.pri{background:var(--pri);color:var(--ptx);border-color:var(--pri)}.btn.dng{background:var(--stop);color:var(--bg);border-color:var(--stop)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px}.stack>*+*{margin-top:16px}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.mu{color:var(--mu);font-size:.9rem}.err{color:var(--stop);font-weight:500;margin-top:6px}
+.hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px 22px;display:grid;gap:18px;position:relative;overflow:hidden}
+.hero p{color:#C5D3F0;max-width:46ch}.hero .btn{border-color:#ffffff40;background:transparent;color:#fff}.hero .btn.pri{background:#fff;color:var(--navy)}
+.hero svg.art{position:absolute;right:-30px;bottom:-40px;width:210px;height:210px;color:#ffffff;opacity:.12;stroke-width:1.2}
+.hero h1 span{display:block;color:#9CC4FF;font-weight:500;font-size:.62em;margin-top:6px}
+.cols{display:grid;gap:16px;margin-top:16px}
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--bd);color:inherit;text-decoration:none}
+.item:first-of-type{border-top:0}.item .ic{color:var(--pri);margin-top:2px}.item b{display:block}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--bd);border-radius:4px;padding:1px 6px;color:var(--mu);margin-left:6px;font-weight:500}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd);margin:14px 0}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;font:inherit;color:var(--mu);padding:10px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--tx);font-weight:700;border-color:var(--pri)}
+.drop{display:block;border:1.5px dashed var(--bd);border-radius:var(--r);padding:26px;text-align:center;cursor:pointer;color:var(--mu)}
+.drop:focus-within{outline:3px solid var(--pri)}.drop input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:6px;border:1px solid var(--bd)}
+.verdict{display:flex;gap:12px;align-items:center;border-radius:var(--r);padding:14px 16px;border:1px solid var(--vc);border-left-width:6px;background:color-mix(in srgb,var(--vc) 9%,var(--sf))}
+.verdict .ic{width:30px;height:30px;color:var(--vc)}.verdict b{font-size:1.3rem;color:var(--vc);letter-spacing:.01em}
+.v-stop{--vc:var(--stop)}.v-careful{--vc:var(--care)}.v-none{--vc:var(--ok)}
+.msg{background:var(--sf2);border-radius:var(--r);padding:16px;line-height:2;white-space:pre-wrap}
+mark.f{font:inherit;color:inherit;border:0;border-bottom:2px solid var(--stop);background:color-mix(in srgb,var(--stop) 18%,transparent);padding:2px 3px;border-radius:3px;cursor:pointer}
+mark.f[aria-pressed=true]{background:var(--stop);color:var(--bg)}
+.why{border-left:4px solid var(--stop);padding:4px 0 4px 14px}
+ul.clean{margin:8px 0 0;padding-left:20px}ul.clean li+li{margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr;gap:0}.kv div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--bd)}.kv div:first-child{border-top:0}.kv span:first-child{color:var(--mu)}.kv span:last-child{text-align:right;font-weight:500}
+.chip{min-height:44px;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);font:inherit;color:var(--tx);cursor:pointer}
+.sim{font-size:.78rem;font-weight:700;color:var(--care);border:1px solid var(--care);border-radius:4px;padding:2px 8px;display:inline-block}
+.phone{position:relative;max-width:360px;width:100%;margin:0 auto;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:var(--sf);min-height:540px;display:flex;flex-direction:column}
+.phone header{background:var(--navy);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.phone .body{padding:16px;flex:1}
+.rec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--bd);background:var(--sf);border-radius:var(--r);padding:10px 12px;min-height:56px;font:inherit;color:var(--tx);cursor:pointer;margin-bottom:8px}
+.rec[aria-checked=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;font-weight:700;flex:none}
+.scrim{position:absolute;inset:0;background:#000a;display:flex;align-items:flex-end}
+.sheet{background:var(--sf);width:100%;padding:18px 16px 20px;border-top:5px solid var(--stop);animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.ev{list-style:none;padding:0;margin:12px 0}.ev li{display:flex;gap:10px;padding:8px 10px;background:color-mix(in srgb,var(--stop) 10%,var(--sf));border-radius:6px;margin-bottom:6px;font-size:.92rem}
+.ev .ic{width:18px;height:18px;color:var(--stop);margin-top:3px}
+.chk label{display:flex;gap:12px;align-items:flex-start;font-weight:400;padding:10px 0;border-top:1px solid var(--bd);margin:0;cursor:pointer}
+.chk input{width:22px;min-height:0;height:22px;flex:none;margin-top:2px;accent-color:var(--pri)}
+.sos{border:1px solid var(--stop);border-left-width:6px;border-radius:var(--r);padding:16px;background:color-mix(in srgb,var(--stop) 8%,var(--sf))}
+.g2{display:grid;gap:12px}
+.spin{width:22px;height:22px;border:3px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:sp .8s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+@media (min-width:768px){.g2{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1.2fr 1fr}.hero{padding:34px 32px}.kv{grid-template-columns:1fr 1fr;column-gap:32px}.kv div:nth-child(2){border-top:0}}
+@media (min-width:1024px){.app{grid-template-columns:248px 1fr}.side{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;padding:20px 12px;border-right:1px solid var(--bd);background:var(--sf)}
+.side a{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.95rem;padding:10px 12px;border-radius:var(--r);min-height:44px}.side a[aria-current=page]{background:var(--sf2);color:var(--tx);font-weight:700}.side hr{border:0;border-top:1px solid var(--bd);width:100%;margin:10px 0}.side .mu{padding:0 12px;font-size:.78rem}
+.bnav{display:none}main{padding-bottom:48px}.top .brand{display:none}.top{justify-content:flex-end}.res{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}.int{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.big{font-size:2.1rem;font-weight:700;line-height:1.1}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:16px}.stats b{display:block;font-size:1.1rem;color:var(--tx)}
+.fab{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:8px;align-items:center;min-height:48px;padding:0 16px;border-radius:var(--r);border:0;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0003}
+.chatbox{position:fixed;right:14px;bottom:calc(130px + env(safe-area-inset-bottom,0px));z-index:27;width:min(340px,calc(100% - 28px));background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:0 4px 16px #0004}
+.receipt{border:1px dashed var(--bd);border-radius:var(--r);padding:12px;margin:12px 0;text-align:left}.st{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}.st .ic{color:var(--pri);margin-top:2px}
+button[aria-pressed=true].chip{font-weight:700}details.d{display:block}details summary{list-style:revert}
+@media (min-width:1024px){.fab{bottom:20px}.chatbox{bottom:80px}.side .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" id="side" aria-label="Main"></nav>
+<div>
+<header class="top">
+<div class="brand"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Suraksha Saathi<small>Financial protection</small></div></div>
+<select id="lang" aria-label="Language"></select>
+<select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</header>
+<main id="main" tabindex="-1"></main>
+</div>
+</div>
+<nav class="bnav" id="bnav" aria-label="Main"></nav>
+<button class="fab" id="fab" data-act="chat" aria-label="Ask Saathi"></button>
+<div id="chat"></div>
+
+<script>
+/* ===== i18n: modular dictionaries (nav + core labels translated; other strings fall back to English; machine drafts, need native review) ===== */
+const I18N={
+en:{home:"Home",check:"Scam Check",payee:"Know Your Payee",inter:"Saathi Intercept",sos:"Recovery SOS",trk:"Recovery Tracker",rad:"Scam Radar",led:"Protection Ledger",soon:"Soon",h1:"Check before you pay.",h2:"Act fast if you’re cheated.",go:"Check now",stop:"STOP",care:"CAREFUL",none:"NO RISK FOUND",call:"Call 1930",hint:"Tap a highlighted phrase to see why it was flagged"},
+hi:{home:"होम",check:"स्कैम जाँच",payee:"प्राप्तकर्ता जाँच",inter:"साथी इंटरसेप्ट",sos:"रिकवरी SOS",trk:"केस ट्रैकर",rad:"स्कैम रडार",led:"सुरक्षा लेज़र",soon:"जल्द",h1:"पैसे भेजने से पहले जाँचें।",h2:"ठगी हो जाए तो तुरंत कार्रवाई करें।",go:"अभी जाँचें",stop:"रुकें",care:"सावधान",none:"कोई जोखिम नहीं मिला",call:"1930 पर कॉल करें",hint:"फ़्लैग किए गए शब्द पर टैप करें"},
+bn:{home:"হোম",check:"স্ক্যাম যাচাই",payee:"প্রাপক যাচাই",inter:"সাথী ইন্টারসেপ্ট",sos:"রিকভারি SOS",trk:"কেস ট্র্যাকার",rad:"স্ক্যাম রাডার",led:"সুরক্ষা খতিয়ান",soon:"শীঘ্রই",h1:"টাকা পাঠানোর আগে যাচাই করুন।",h2:"প্রতারিত হলে দ্রুত পদক্ষেপ নিন।",go:"এখনই যাচাই করুন",stop:"থামুন",care:"সাবধান",none:"কোনো ঝুঁকি পাওয়া যায়নি",call:"১৯৩০-এ ফোন করুন",hint:"চিহ্নিত অংশে ট্যাপ করুন"},
+ta:{home:"முகப்பு",check:"மோசடி சோதனை",payee:"பெறுநர் சரிபார்ப்பு",inter:"சாத்தி இன்டர்செப்ட்",sos:"மீட்பு SOS",trk:"வழக்கு கண்காணிப்பு",rad:"மோசடி ரேடார்",led:"பாதுகாப்பு பதிவேடு",soon:"விரைவில்",h1:"பணம் அனுப்பும் முன் சரிபாருங்கள்.",h2:"ஏமாந்தால் உடனே செயல்படுங்கள்.",go:"இப்போது சோதி",stop:"நிறுத்துங்கள்",care:"கவனம்",none:"ஆபத்து எதுவும் கண்டறியப்படவில்லை",call:"1930-ஐ அழைக்கவும்",hint:"குறிக்கப்பட்ட சொல்லைத் தொடவும்"},
+te:{home:"హోమ్",check:"స్కామ్ తనిఖీ",payee:"గ్రహీత ధృవీకరణ",inter:"సాథీ ఇంటర్‌సెప్ట్",sos:"రికవరీ SOS",trk:"కేసు ట్రాకర్",rad:"స్కామ్ రాడార్",led:"రక్షణ లెడ్జర్",soon:"త్వరలో",h1:"చెల్లించే ముందు తనిఖీ చేయండి.",h2:"మోసపోతే వెంటనే చర్య తీసుకోండి.",go:"ఇప్పుడే తనిఖీ చేయండి",stop:"ఆగండి",care:"జాగ్రత్త",none:"ప్రమాదం ఏదీ కనబడలేదు",call:"1930కి కాల్ చేయండి",hint:"హైలైట్ చేసిన పదాన్ని తాకండి"},
+mr:{home:"होम",check:"स्कॅम तपासणी",payee:"प्राप्तकर्ता पडताळणी",inter:"साथी इंटरसेप्ट",sos:"रिकव्हरी SOS",trk:"केस ट्रॅकर",rad:"स्कॅम रडार",led:"सुरक्षा खतावणी",soon:"लवकरच",h1:"पैसे पाठवण्यापूर्वी तपासा.",h2:"फसवणूक झाल्यास त्वरित कृती करा.",go:"आता तपासा",stop:"थांबा",care:"सावध रहा",none:"कोणताही धोका आढळला नाही",call:"1930 वर कॉल करा",hint:"चिन्हांकित शब्दावर टॅप करा"},
+gu:{home:"હોમ",check:"સ્કેમ તપાસ",payee:"પ્રાપ્તકર્તા ચકાસણી",inter:"સાથી ઇન્ટરસેપ્ટ",sos:"રિકવરી SOS",trk:"કેસ ટ્રેકર",rad:"સ્કેમ રડાર",led:"સુરક્ષા ખાતાવહી",soon:"ટૂંક સમયમાં",h1:"પૈસા મોકલતા પહેલાં તપાસો.",h2:"છેતરપિંડી થાય તો તરત પગલાં લો.",go:"હમણાં તપાસો",stop:"અટકો",care:"સાવધાન",none:"કોઈ જોખમ મળ્યું નથી",call:"1930 પર કૉલ કરો",hint:"હાઇલાઇટ કરેલા શબ્દ પર ટૅપ કરો"},
+kn:{home:"ಮುಖಪುಟ",check:"ಸ್ಕ್ಯಾಮ್ ತಪಾಸಣೆ",payee:"ಸ್ವೀಕರಿಸುವವರ ಪರಿಶೀಲನೆ",inter:"ಸಾಥಿ ಇಂಟರ್‌ಸೆಪ್ಟ್",sos:"ರಿಕವರಿ SOS",trk:"ಪ್ರಕರಣ ಟ್ರ್ಯಾಕರ್",rad:"ಸ್ಕ್ಯಾಮ್ ರಾಡಾರ್",led:"ರಕ್ಷಣಾ ಖಾತೆ",soon:"ಶೀಘ್ರದಲ್ಲೇ",h1:"ಪಾವತಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ.",h2:"ಮೋಸವಾದರೆ ತಕ್ಷಣ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ.",go:"ಈಗ ಪರಿಶೀಲಿಸಿ",stop:"ನಿಲ್ಲಿ",care:"ಎಚ್ಚರಿಕೆ",none:"ಯಾವುದೇ ಅಪಾಯ ಕಂಡುಬಂದಿಲ್ಲ",call:"1930 ಗೆ ಕರೆ ಮಾಡಿ",hint:"ಗುರುತಿಸಿದ ಪದವನ್ನು ಒತ್ತಿ"},
+ml:{home:"ഹോം",check:"സ്കാം പരിശോധന",payee:"സ്വീകർത്താവ് പരിശോധന",inter:"സാഥി ഇന്റർസെപ്റ്റ്",sos:"റിക്കവറി SOS",trk:"കേസ് ട്രാക്കർ",rad:"സ്കാം റഡാർ",led:"സുരക്ഷാ ലെഡ്ജർ",soon:"ഉടൻ",h1:"പണം അയയ്ക്കും മുമ്പ് പരിശോധിക്കൂ.",h2:"വഞ്ചിക്കപ്പെട്ടാൽ ഉടൻ നടപടിയെടുക്കൂ.",go:"ഇപ്പോൾ പരിശോധിക്കൂ",stop:"നിർത്തൂ",care:"ശ്രദ്ധിക്കൂ",none:"അപകടമൊന്നും കണ്ടെത്തിയില്ല",call:"1930 വിളിക്കൂ",hint:"അടയാളപ്പെടുത്തിയ വാക്കിൽ ടാപ്പ് ചെയ്യൂ"},
+or:{home:"ହୋମ୍",check:"ସ୍କାମ୍ ଯାଞ୍ଚ",payee:"ପ୍ରାପକ ଯାଞ୍ଚ",inter:"ସାଥୀ ଇଣ୍ଟରସେପ୍ଟ",sos:"ରିକଭରି SOS",trk:"କେସ୍ ଟ୍ରାକର୍",rad:"ସ୍କାମ୍ ରାଡାର୍",led:"ସୁରକ୍ଷା ଖାତା",soon:"ଶୀଘ୍ର",h1:"ଟଙ୍କା ପଠାଇବା ପୂର୍ବରୁ ଯାଞ୍ଚ କରନ୍ତୁ।",h2:"ଠକେଇ ହେଲେ ତୁରନ୍ତ ପଦକ୍ଷେପ ନିଅନ୍ତୁ।",go:"ବର୍ତ୍ତମାନ ଯାଞ୍ଚ କରନ୍ତୁ",stop:"ଅଟକନ୍ତୁ",care:"ସାବଧାନ",none:"କୌଣସି ବିପଦ ମିଳିଲା ନାହିଁ",call:"1930 କୁ କଲ୍ କରନ୍ତୁ",hint:"ଚିହ୍ନିତ ଶବ୍ଦକୁ ଟାପ୍ କରନ୍ତୁ"},
+pa:{home:"ਹੋਮ",check:"ਸਕੈਮ ਜਾਂਚ",payee:"ਪ੍ਰਾਪਤਕਰਤਾ ਪੜਤਾਲ",inter:"ਸਾਥੀ ਇੰਟਰਸੈਪਟ",sos:"ਰਿਕਵਰੀ SOS",trk:"ਕੇਸ ਟ੍ਰੈਕਰ",rad:"ਸਕੈਮ ਰਡਾਰ",led:"ਸੁਰੱਖਿਆ ਖਾਤਾ",soon:"ਜਲਦੀ",h1:"ਪੈਸੇ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚੋ।",h2:"ਠੱਗੀ ਹੋਵੇ ਤਾਂ ਤੁਰੰਤ ਕਾਰਵਾਈ ਕਰੋ।",go:"ਹੁਣੇ ਜਾਂਚੋ",stop:"ਰੁਕੋ",care:"ਸਾਵਧਾਨ",none:"ਕੋਈ ਖ਼ਤਰਾ ਨਹੀਂ ਮਿਲਿਆ",call:"1930 ’ਤੇ ਕਾਲ ਕਰੋ",hint:"ਚਿੰਨ੍ਹਿਤ ਸ਼ਬਦ ’ਤੇ ਟੈਪ ਕਰੋ"},
+hg:{home:"Home",check:"Scam Check",payee:"Payee Check",inter:"Saathi Intercept",sos:"Recovery SOS",trk:"Case Tracker",rad:"Scam Radar",led:"Protection Ledger",soon:"Jaldi aa raha hai",h1:"Pay karne se pehle check karo.",h2:"Thagi ho jaye toh turant action lo.",go:"Abhi check karo",stop:"RUKO",care:"SAVDHAAN",none:"KOI RISK NAHI MILA",call:"1930 par call karo",hint:"Highlight kiye hue shabd par tap karo"}};
+
+Object.entries({en:{ov:"Overview",prot:"Protection",cases:"My Cases",saathi:"Ask Saathi",none:"NO RED FLAGS FOUND"},
+hi:{ov:"ओवरव्यू",prot:"सुरक्षा",cases:"मेरे केस",saathi:"साथी से पूछें",none:"कोई रेड फ़्लैग नहीं मिला"},
+bn:{ov:"ওভারভিউ",prot:"সুরক্ষা",cases:"আমার কেস",saathi:"সাথীকে জিজ্ঞাসা করুন",none:"কোনো রেড ফ্ল্যাগ পাওয়া যায়নি"},
+ta:{ov:"மேலோட்டம்",prot:"பாதுகாப்பு",cases:"என் வழக்குகள்",saathi:"சாத்தியிடம் கேளுங்கள்",none:"எச்சரிக்கை அறிகுறி இல்லை"},
+te:{ov:"అవలోకనం",prot:"రక్షణ",cases:"నా కేసులు",saathi:"సాథీని అడగండి",none:"రెడ్ ఫ్లాగ్‌లు కనబడలేదు"},
+mr:{ov:"आढावा",prot:"संरक्षण",cases:"माझे केस",saathi:"साथीला विचारा",none:"कोणतेही रेड फ्लॅग आढळले नाहीत"},
+gu:{ov:"ઓવરવ્યૂ",prot:"સુરક્ષા",cases:"મારા કેસ",saathi:"સાથીને પૂછો",none:"કોઈ રેડ ફ્લેગ મળ્યા નથી"},
+kn:{ov:"ಅವಲೋಕನ",prot:"ರಕ್ಷಣೆ",cases:"ನನ್ನ ಪ್ರಕರಣಗಳು",saathi:"ಸಾಥಿಯನ್ನು ಕೇಳಿ",none:"ಯಾವುದೇ ರೆಡ್ ಫ್ಲ್ಯಾಗ್ ಕಂಡುಬಂದಿಲ್ಲ"},
+ml:{ov:"അവലോകനം",prot:"സംരക്ഷണം",cases:"എന്റെ കേസുകൾ",saathi:"സാഥിയോട് ചോദിക്കൂ",none:"റെഡ് ഫ്ലാഗുകളൊന്നും കണ്ടെത്തിയില്ല"},
+or:{ov:"ସାରାଂଶ",prot:"ସୁରକ୍ଷା",cases:"ମୋ କେସ୍",saathi:"ସାଥୀଙ୍କୁ ପଚାରନ୍ତୁ",none:"କୌଣସି ରେଡ୍ ଫ୍ଲାଗ୍ ମିଳିଲା ନାହିଁ"},
+pa:{ov:"ਸੰਖੇਪ",prot:"ਸੁਰੱਖਿਆ",cases:"ਮੇਰੇ ਕੇਸ",saathi:"ਸਾਥੀ ਨੂੰ ਪੁੱਛੋ",none:"ਕੋਈ ਰੈੱਡ ਫਲੈਗ ਨਹੀਂ ਮਿਲਿਆ"},
+hg:{ov:"Overview",prot:"Protection",cases:"Mere Cases",saathi:"Saathi se pucho",none:"KOI RED FLAG NAHI MILA"}}).forEach(([l,o])=>Object.assign(I18N[l],o));
+const LANGS=[["en","English"],["hi","हिन्दी"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["or","ଓଡ଼ିଆ"],["pa","ਪੰਜਾਬੀ"],["hg","Hinglish"]];
+
+/* ===== mock data & rules (future API integration point: replace analyse()/assess()) ===== */
+const TRUSTED=["paytm.com","npci.org.in","cybercrime.gov.in"];
+const RULES=[
+{id:"kyc",w:2,re:/kyc/gi,why:"Real KYC updates happen inside the app or at a branch, never through a link or by sharing an OTP."},
+{id:"urg",w:1,re:/within \d+ ?(hours?|hrs|minutes?|mins)|immediately|urgent|today\b/gi,why:"Artificial urgency is used to stop you from thinking or asking someone."},
+{id:"url",w:2,re:/(https?:\/\/|www\.)[^\s]+|\b[\w-]+\.(xyz|top|click|link|in\.net)\b[^\s]*/gi,why:"Unofficial link. Official Paytm links only come from paytm.com. Type the address yourself instead."},
+{id:"otp",w:2,re:/\botp\b|\bupi pin\b|\bpin\b|\bcvv\b/gi,why:"No genuine bank or app will ask for your OTP, PIN or CVV."},
+{id:"ref",w:1,re:/refund|cashback|prize|lottery|reward/gi,why:"Unexpected money offers are a common lure. Receiving money never needs your PIN."},
+{id:"blk",w:1,re:/(will be |is |been )?(blocked|suspended|closed)\b/gi,why:"Threatening to block your account is a pressure tactic."},
+{id:"gov",w:2,re:/\b(CBI|police|arrest|customs|narcotics)\b/gi,why:"Agencies do not arrest or investigate people over calls or chat. “Digital arrest” is a scam."},
+{id:"qr",w:2,re:/upi:\/\/pay\S*|scan to receive/gi,why:"Scanning a QR code only sends money. You never scan to receive."}];
+const SAMPLES={msg:"Dear customer, your Paytm KYC will expire today. Update immediately at http://paytm-kyc-update.xyz/verify or your wallet will be blocked. Share OTP to confirm.",link:"http://paytm-kyc-update.xyz/verify",
+qr:"upi://pay?pa=refund.desk@ybl&pn=Refund Desk&am=4999&tn=Scan to receive refund",shot:"Paytm Support: Your refund of ₹4,999 is pending. Share the OTP sent to you to receive it immediately."};
+const NEXT={stop:["Do not click, reply or pay.","Never share an OTP, UPI PIN or card details.","If you already responded, call 1930 or go to cybercrime.gov.in now."],
+careful:["Check through the official app or a website you type yourself.","Ask someone you trust before paying.","Pause if anyone is rushing you."],
+none:["This sample check found no known warning signs. That is not a guarantee of safety.","Still confirm the payee’s name before you pay."]};
+const PAYEES={"grocer.sharma@paytm":{v:"none",name:"Sharma Grocers",rows:[["Name on record","Sharma Grocers"],["Verified merchant","Yes (sample)"],["UPI ID age","3 years (sample)"],["User reports","0 (sample)"]],ind:[],lim:["Merchant verification does not cover what they sell or deliver."]},
+"newseller99@ybl":{v:"careful",name:"Not verified",rows:[["Name on record","Not available"],["Verified merchant","No"],["UPI ID age","9 days (sample)"],["User reports","2 (sample)"]],ind:["Very new UPI ID","No verified business name"],lim:["Little history exists, so this is neither good nor bad."]},
+"refund.desk@ybl":{v:"stop",name:"Refund Desk (unverified)",rows:[["Name on record","Not matching ‘Refund’ claims"],["Verified merchant","No"],["UPI ID age","2 days (sample)"],["User reports","14 (sample)"]],ind:["Name uses ‘refund’ to look official","Reported by multiple users","Created very recently"],lim:["Reports are unconfirmed and may be incomplete."]}};
+function assess(id){id=id.trim().toLowerCase();if(PAYEES[id])return{id,...PAYEES[id]};
+const bad=/refund|kyc|support|reward|prize/.test(id);
+return bad?{id,...PAYEES["refund.desk@ybl"],name:"Unverified"}:{id,v:"careful",name:"Not found in sample data",rows:[["Name on record","Not available"],["Verified merchant","Unknown"],["UPI ID age","Unknown"],["User reports","None in sample data"]],ind:["No history available for this ID"],lim:["This prototype only knows a few sample IDs."]}}
+const RECS=[{n:"Sharma Grocers",id:"grocer.sharma@paytm",tag:"Paid 6 times before"},{n:"Refund Desk",id:"refund.desk@ybl",tag:"New payee",ev:["First payment to this UPI ID","Name says ‘refund’, but you are being asked to pay","14 user reports on this ID (sample data)"]},{n:"Amit Verma",id:"amit.verma92@okicici",tag:"New payee",big:["First payment to this UPI ID","Amount is far higher than your usual payments (sample rule)"]}];
+
+/* ===== helpers ===== */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang="en",theme="system";
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const P={home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",check:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4",payee:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.5-6 8-6 M15 18l2 2 4-4",inter:"M8 3h8l5 5v8l-5 5H8l-5-5V8z M12 8v5 M12 16v.5",sos:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M5.6 5.6l3.2 3.2 M15.2 15.2l3.2 3.2",trk:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2",rad:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 12l5-5 M12 7a5 5 0 1 0 5 5",led:"M5 6h14 M5 12h14 M5 18h9",warn:"M12 4l9 16H3z M12 10v4 M12 17v.5",ok:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 12l3 3 5-6",up:"M12 16V5 M7 9l5-5 5 5 M5 20h14"};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const VI={stop:"inter",careful:"warn",none:"ok"},VT={stop:"stop",careful:"care",none:"none"};
+const verdict=v=>`<div class="verdict v-${v}" role="status">${ic(VI[v])}<div><b>${t(VT[v])}</b><div class="mu">Simulated assessment · not a guarantee</div></div></div>`;
+
+/* ===== scam analysis ===== */
+function analyse(text){let m=[];RULES.forEach(r=>{r.re.lastIndex=0;let x;while((x=r.re.exec(text))){if(r.id==="url"){const h=(x[0].replace(/^https?:\/\//i,"").replace(/^www\./i,"").split(/[\/?#]/)[0]||"").toLowerCase();if(TRUSTED.some(d=>h===d||h.endsWith("."+d)))continue}
+m.push({s:x.index,e:x.index+x[0].length,id:r.id,w:r.w,why:r.why});if(!x[0].length)r.re.lastIndex++}});
+m.sort((a,b)=>a.s-b.s||b.e-a.e);const k=[];m.forEach(a=>{if(!k.length||a.s>=k[k.length-1].e)k.push(a)});
+const score=[...new Set(m.map(a=>a.id))].reduce((n,id)=>n+RULES.find(r=>r.id===id).w,0);
+return{text,m:k,v:score>=3?"stop":score>=1?"careful":"none"}}
+function annotate(r){let o="",p=0;r.m.forEach((a,i)=>{o+=esc(r.text.slice(p,a.s))+`<mark class="f" role="button" tabindex="0" data-act="sel" data-i="${i}" aria-pressed="${i===S.sel}">${esc(r.text.slice(a.s,a.e))}</mark>`;p=a.e});return o+esc(r.text.slice(p))}
+
+/* ===== shared state: single source of truth (future API / Supabase boundary) ===== */
+const F={ipur:"purchase"};
+const fv=k=>esc(F[k]==null?"":F[k]),fn=(k,d)=>{const n=parseFloat(String(F[k]==null?"":F[k]).replace(/,/g,""));return isFinite(n)?n:d};
+const S={user:{name:"Ramesh"},tab:{protection:"check",cases:"act"},
+ck:{tab:"msg",res:null,loading:false,err:"",file:null},sel:0,pay:null,I:{rec:0,stage:"form",err:"",rc:null,last:null},rmsg:"",ev:[],cerr:"",
+act:[{kind:"check",v:"careful",t:"UPI ID: newseller99@ybl",when:"Yesterday",sample:1},{kind:"check",v:"none",t:"Link: paytm.com/offers",when:"3 days ago",sample:1}],
+cases:[],filter:"all",chat:false,n:0};
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+Object.assign(P,{ov:"M4 13h6V4H4z M14 20h6V4h-6z M4 20h6v-3H4z",prot:P.check,cases:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h6",chat:"M4 5h16v11H9l-5 4z"});
+const NAV=["overview","protection","cases"],NK={overview:"ov",protection:"prot",cases:"cases"},NI={overview:"ov",protection:"prot",cases:"cases"};
+const seg=(a,cur,act)=>`<div class="tabs" role="tablist">${a.map(x=>`<button role="tab" aria-selected="${cur===x[0]}" data-act="${act}" data-t="${x[0]}">${x[1]}</button>`).join("")}</div>`;
+const fld=(id,l,ph="",ex="")=>`<div><label for="${id}">${l}</label><input id="${id}" data-f="${id}" ${ex} placeholder="${ph}" value="${fv(id)}"></div>`;
+const sl=(id,o)=>`<select id="${id}" data-f="${id}" style="width:100%">${o.map(x=>`<option value="${x[0]}" ${F[id]===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select>`;
+const log=(kind,v,t)=>S.act.unshift({kind,v,t,when:"Just now"});
+const go=(v,tab)=>{if(tab)S.tab[v]=tab;if(cur()!==v)location.hash="#"+v;draw(true)};
+const lnk=(v,tab,l,c)=>`<button class="btn ${c||""}" data-act="goto" data-v="${v}" data-t="${tab||""}">${l}</button>`;
+const V={},PV={},CV={};
+
+/* ----- Overview ----- */
+V.overview=()=>{const u=S.user,c=S.cases[0],A=S.act,chk=A.filter(a=>a.kind==="check"),warn=chk.filter(a=>a.v!=="none").length,paused=A.filter(a=>a.kind==="intercept"&&a.v==="stop").length;
+const nx=c&&c.status==="draft"?["Finish your complaint","Your draft is prepared but not reported yet. Call 1930 or use the official portal, then record the reference you receive.","cases","rec","Open case"]:c?["Follow up on your case","Keep your evidence safe and quote your complaint reference when you contact the portal.","cases","rec","View case"]:["Check before you pay","Paste a message, link or QR code, or verify a payee before you send money.","protection","check","Start a check"];
+const lab=a=>a.kind==="check"?t(VT[a.v]):a.kind==="intercept"?"Payment paused":"Recovery case";
+return`<h1>Namaste, ${esc(u.name)}</h1><p class="mu" style="margin-top:4px">Sample profile</p>
+<div class="cols"><div class="panel"><div class="mu">Your protection</div><div class="big">${chk.length} check${chk.length===1?"":"s"} run</div>
+<div class="stats"><div class="mu">Warnings found<b>${warn}</b></div><div class="mu">Payments paused<b>${paused}</b></div><div class="mu">Recovery cases<b>${S.cases.length}</b></div></div>
+<p class="mu" style="margin-top:14px">Counts include sample activity and anything you try in this prototype. They are not a measure of real fraud prevented.</p></div>
+<div class="stack"><div class="panel"><div class="row">${lnk("protection","check","Check before you pay","pri")}${lnk("cases","rec","Report fraud","dng")}</div></div>
+<div class="panel"><h3>Next step</h3><p style="margin:4px 0 12px"><b>${nx[0]}.</b> ${nx[1]}</p>${lnk(nx[2],nx[3],nx[4])}</div>
+<div class="panel"><h3>Recent protection activity</h3>${S.act.slice(0,3).map(a=>`<div class="item">${ic(a.kind==="check"?VI[a.v]:a.kind==="intercept"?"inter":"cases")}<div><b>${lab(a)}${a.sample?'<span class="tag">Sample</span>':""}</b>${esc(a.t)}<div class="mu">${a.when}</div></div></div>`).join("")}${lnk("cases","act","See all activity")}</div></div></div>
+${lang!=="en"?'<p class="mu" style="margin-top:16px">Translation notice: navigation, headline, verdict labels and the 1930 button are translated (machine drafts, pending native review). Other text is shown in English.</p>':""}`};
+
+/* ----- Protection ----- */
+V.protection=()=>{const T=S.tab.protection;return`<h1>${t("prot")}</h1>`+seg([["check",t("check")],["payee",t("payee")],["inter",t("inter")]],T,"ptab")+PV[T]()};
+PV.check=()=>{const T=S.ck.tab,tabs=[["msg","Message"],["link","Link"],["qr","QR code"],["shot","Screenshot"]];let inp;
+if(T==="msg")inp=`<label for="ctext">Paste the message</label><textarea id="ctext" data-f="ctext" placeholder="Paste an SMS, WhatsApp or email text">${fv("ctext")}</textarea>`;
+else if(T==="link")inp=`<label for="ctext">Website link</label><input id="ctext" data-f="ctext" inputmode="url" placeholder="https://" value="${fv("ctext")}">`;
+else inp=`<label class="drop"><input type="file" id="file" accept="image/*">${ic("up")}<div><b>${T==="qr"?"Choose a QR code image":"Choose a screenshot"}</b></div><div class="mu">Stays on your device. This prototype returns a sample reading, not your image’s real content.</div></label>${S.ck.file?`<div class="thumbs"><img src="${S.ck.file}" alt="Selected image preview"></div>`:""}`;
+const r=S.ck.res;
+return`<div style="margin-top:14px">${seg(tabs,T,"tab")}<div class="panel">${inp}${S.ck.err?`<div class="err" role="alert">${esc(S.ck.err)}</div>`:""}<div class="row" style="margin-top:14px"><button class="btn pri" data-act="run" ${S.ck.loading?"disabled":""}>${S.ck.loading?'<span class="spin"></span> Checking…':t("go")}</button><button class="btn" data-act="sample">Use a sample</button>${r||F.ctext||S.ck.file?'<button class="btn" data-act="reset">Reset</button>':""}</div></div>
+<div style="margin-top:16px" aria-live="polite">${r?result(r):""}</div></div>`};
+function result(r){const a=r.m[S.sel];
+return`<div class="stack">${verdict(r.v)}<div class="res"><div class="stack"><div class="panel"><h2>Scam autopsy</h2><p class="mu" style="margin:4px 0 12px">${r.m.length?t("hint"):"No highlighted phrases."}</p><div class="msg">${annotate(r)}</div></div>
+${a?`<div class="panel why"><h3>Why “${esc(r.text.slice(a.s,a.e))}” was flagged</h3><p>${a.why}</p></div>`:""}
+<div class="panel"><h3>Evidence and limits</h3><p>${r.m.length} flagged phrase${r.m.length===1?"":"s"} matched sample rules.</p><p class="mu">This check cannot see who sent the content, the sender’s history or live reports. Absence of red flags is not proof of safety.</p></div></div>
+<div class="stack"><div class="panel"><h3>What to do next</h3><ul class="clean">${NEXT[r.v].map(x=>`<li>${x}</li>`).join("")}</ul>${r.v==="stop"?`<div class="row" style="margin-top:14px"><a class="btn dng" href="tel:1930">${t("call")}</a>${lnk("cases","rec","Start recovery","")}</div>`:""}</div></div></div></div>`}
+function run(){const c=S.ck,T=c.tab;c.err="";let txt;
+if(T==="msg"||T==="link"){txt=(F.ctext||"").trim();if(!txt){c.err="Paste something to check first.";return draw()}if(T==="link"&&!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+/i.test(txt)){c.err="That does not look like a web address. Example: https://example.com";return draw()}}
+else{if(!c.file){c.err="Choose an image first.";return draw()}txt=SAMPLES[T]}
+c.loading=true;c.res=null;draw();setTimeout(()=>{c.loading=false;S.sel=0;c.res=analyse(txt);S.rmsg=c.res.v==="none"?"":txt;log("check",c.res.v,txt.slice(0,48)+(txt.length>48?"…":""));draw()},800)}
+
+PV.payee=()=>{const r=S.pay;return`<div style="margin-top:14px"><div class="panel"><label for="upi">UPI ID</label><div class="row"><input id="upi" data-f="upi" style="flex:1;min-width:200px" placeholder="name@bank" value="${fv("upi")}" autocapitalize="off"><button class="btn pri" data-act="payee">Verify</button></div>
+${S.cerr?`<div class="err" role="alert">${esc(S.cerr)}</div>`:""}<div class="row" style="margin-top:12px"><span class="mu" style="align-self:center">Try:</span>${Object.keys(PAYEES).map(k=>`<button class="chip" data-act="psample" data-id="${k}">${k}</button>`).join("")}</div></div>
+${r?`<div class="stack" style="margin-top:16px">${verdict(r.v)}<div class="g2"><div class="panel"><h3>Verification details <span class="sim">SAMPLE</span></h3><div class="kv" style="margin-top:8px">${r.rows.map(x=>`<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join("")}</div></div>
+<div class="panel"><h3>Warning signs</h3>${r.ind.length?`<ul class="clean">${r.ind.map(x=>`<li>${x}</li>`).join("")}</ul>`:'<p class="mu" style="margin-top:6px">None found in sample data.</p>'}<h3 style="margin-top:14px">Limits of this check</h3><ul class="clean">${r.lim.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+<div class="panel"><h3>Recommended</h3><ul class="clean">${(r.v==="none"?["Confirm the name shown in your payment app matches who you mean to pay."]:r.v==="careful"?["Send a small amount first, or confirm with the person by calling them.","Avoid paying in advance to unknown sellers."]:["Do not pay this ID.","Report it if someone asked you to pay."]).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`:""}</div>`};
+function doPayee(q){F.upi=q;if(!/^[\w.\-]{2,}@[a-z]{2,}$/i.test(q)){S.cerr="Enter a UPI ID like name@bank.";S.pay=null}else{S.cerr="";S.pay=assess(q);log("check",S.pay.v,"UPI ID: "+q)}}
+
+function flags(){const I=S.I,rc=RECS[I.rec],amt=fn("iamt",0),pe=(F.ipur==="refund"&&rc.tag==="New payee")?["You marked this as a refund or reward. Genuine refunds are paid to you; you never pay to receive one."]:[];
+return{rc,amt,fl:[...(rc.ev||(rc.big&&amt>=10000?rc.big:[])),...pe]}}
+PV.inter=()=>{const I=S.I,{rc,amt,fl}=flags();let body="";
+if(I.stage==="form")body=`<p class="mu" style="margin-bottom:8px">Pay to</p><div role="radiogroup" aria-label="Recipient">${RECS.map((x,i)=>`<button class="rec" role="radio" aria-checked="${i===I.rec}" data-act="rec" data-i="${i}"><span class="av">${x.n[0]}</span><span><b>${x.n}</b><br><span class="mu">${x.id} · ${x.tag}</span></span></button>`).join("")}</div>
+<details style="margin:4px 0 12px"><summary class="mu" style="min-height:44px;display:flex;align-items:center;cursor:pointer">Recipient indicators (sample)</summary><div class="kv">${assess(rc.id).rows.map(x=>`<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join("")}</div></details>
+${fld("iamt","Amount (₹)","0",'inputmode="numeric"')}<div style="margin-top:10px"><label for="ipur">Purpose</label>${sl("ipur",[["purchase","Buying something"],["family","Family or friend"],["rent","Rent or bills"],["refund","Refund or reward"],["other","Other"]])}</div>${I.err?`<div class="err" role="alert">${I.err}</div>`:""}
+<button class="btn pri" style="width:100%;margin-top:16px" data-act="pay">Pay</button>`;
+else if(I.stage==="cancel"){const R=I.rc;body=`<div style="color:var(--ok);text-align:center">${ic("ok")}</div><h2 style="text-align:center">Payment cancelled</h2><div class="receipt"><b>Protection receipt <span class="sim">SIMULATED</span></b><div class="kv" style="margin-top:8px"><div><span>Not transferred</span><span>${inr(R.amt)}</span></div><div><span>To</span><span>${esc(R.to)}</span></div><div><span>Warning reason</span><span>${esc(R.reason)}</span></div><div><span>Your action</span><span>Cancelled</span></div><div><span>Reference</span><span>${R.ref}</span></div></div></div><p class="mu">This records your choice in a simulation. It does not confirm that a fraud was prevented.</p><button class="btn" style="width:100%;margin-top:10px" data-act="again">Start again</button>`}
+else if(I.stage!=="sheet")body=`<div class="stack" style="text-align:center;padding-top:30px"><div style="color:var(--care)">${ic("warn")}</div><h2>${I.stage==="ok"?"No warning for this payment":"You chose to continue"}</h2><p class="mu">A real flow would now open the UPI PIN screen. The simulation ends here and no PIN is collected.</p>${I.stage==="cont"?`<button class="btn dng" data-act="rep">Report this payment as fraud</button>`:""}<button class="btn" data-act="again">Start again</button></div>`;
+const sheet=I.stage==="sheet"?`<div class="scrim"><div class="sheet" role="alertdialog" aria-labelledby="sh" tabindex="-1" id="sheet"><h2 id="sh" style="color:var(--stop)">Hold on. This payment looks risky.</h2><p class="mu">${inr(amt)} to ${rc.n} (${rc.id})</p><ul class="ev">${fl.map(x=>`<li>${ic("warn")}<span>${x}</span></li>`).join("")}</ul>
+<div class="stack"><button class="btn pri" style="width:100%" data-act="cancelpay">Cancel payment</button><button class="btn" style="width:100%" data-act="verify">Verify payee independently</button><button class="btn" style="width:100%;color:var(--mu)" data-act="cont">Continue anyway</button></div></div></div>`:"";
+return`<div class="int" style="margin-top:14px"><div class="phone"><header><b>Pay</b><span class="sim" style="color:#FFD27A;border-color:#FFD27A">SIMULATION</span></header><div class="body">${body}</div>${sheet}</div>
+<div class="panel stack"><h3>Try this</h3><p>Pick <b>Refund Desk</b> and pay any amount, or <b>Amit Verma</b> with ₹25,000. <b>Sharma Grocers</b> goes through untouched. Cancel a flagged payment to get a protection receipt that appears in My Cases.</p><p class="mu">Nothing here sends money or asks for a real UPI PIN.</p></div></div>`};
+
+/* ----- My Cases ----- */
+V.cases=()=>{const T=S.tab.cases;return`<h1>${t("cases")}</h1>`+seg([["act","Protection activity"],["rec","Recovery cases"]],T,"ctab")+`<div style="margin-top:14px">${CV[T]()}</div>`};
+CV.act=()=>{const f=S.filter,L=S.act.filter(a=>f==="all"||a.kind===f),F2=[["all","All"],["check","Checks"],["intercept","Interventions"],["recovery","Recovery"]];
+return`<div class="row" role="group" aria-label="Filter">${F2.map(x=>`<button class="chip" aria-pressed="${f===x[0]}" data-act="filter" data-id="${x[0]}" style="${f===x[0]?"border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)":""}">${x[1]}</button>`).join("")}</div>
+<div class="panel" style="margin-top:12px">${L.length?L.map(a=>`<details class="item d"><summary style="min-height:44px;cursor:pointer"><b>${a.kind==="check"?t(VT[a.v]):a.kind==="intercept"?"Payment paused":"Recovery case"}${a.sample?'<span class="tag">Sample</span>':""}</b> ${esc(a.t)} <span class="mu">· ${a.when}</span></summary><p class="mu" style="margin-top:6px">${a.kind==="check"?"Assessed by sample rules in this prototype. Not a guarantee.":a.kind==="intercept"?"Simulated payment. Nothing was sent. "+(a.ref?"Reference "+a.ref+".":""):"Prepared in this app. Official status is not connected."}</p></details>`).join(""):`<p>Nothing here yet.</p><p class="mu">Run a check or try a simulated payment and it will appear here.</p>${lnk("protection","check","Check something","pri")}`}</div>`};
+const draftText=()=>{const g=k=>F[k]||"________";return`To: Cyber Crime Cell (via 1930 / cybercrime.gov.in)\n\nI wish to report an online financial fraud.\nAmount lost: ₹${g("r_amt")}\nPaid to: ${g("r_to")}\nUTR / reference: ${g("r_utr")}\nDate and time: ${g("r_time").replace("T"," ")}\nEvidence attached: ${S.ev.length} image(s)${S.rmsg?"\nSuspicious message received:\n“"+S.rmsg+"”":""}\n\nI was asked to make this payment under false pretences. I request that the transaction be investigated.\n\n[DRAFT – not submitted]`};
+const upDraft=()=>{const d=$("#draft");if(d)d.value=draftText()};
+CV.rec=()=>{const c=S.cases[0];
+const stat=c?`<div class="panel"><h3>Case ${c.id} <span class="sim">ILLUSTRATIVE STATUS</span></h3>${[["Complaint draft prepared","Done · prepared by you in this app",1],["Official reporting",c.status==="ref"?"Done · reference recorded by you (not verified)":"Pending · call 1930 or use the portal",c.status==="ref"],["Official status","Unavailable · this prototype is not connected to the portal",0],["Verified official updates","None · requires a future integration",0]].map(x=>`<div class="st">${ic(x[2]?"ok":"trk")}<div><b>${x[0]}</b><div class="mu">${x[1]}</div></div></div>`).join("")}
+<h3 style="margin-top:12px">Pending actions</h3><ul class="clean">${(c.status==="ref"?["Keep your evidence and reference ID safe","Quote the reference when you follow up with the portal"]:["Call 1930 or file at cybercrime.gov.in","Record the complaint reference you receive","Inform your bank about the transaction"]).map(x=>`<li>${x}</li>`).join("")}</ul>${c.status==="ref"?`<p class="mu">Reference: ${esc(c.ref)}</p>`:`<div style="margin-top:12px">${fld("refno","Official complaint reference (from 1930 or the portal)")}<button class="btn pri" style="margin-top:8px" data-act="recref">Record reference</button></div>`}
+<h3 style="margin-top:12px">Timeline</h3><ul class="clean">${c.tl.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+return`<div class="stack"><div class="sos"><h2>Report now</h2><p style="margin:6px 0 12px">Call the national cyber fraud helpline or file online. Reporting early helps, but recovery cannot be promised.</p><div class="row"><a class="btn dng" href="tel:1930">${t("call")}</a><a class="btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Open cybercrime.gov.in</a></div></div>
+<div class="g2"><div class="stack"><div class="panel"><h3>1. Transaction</h3><div class="stack" style="margin-top:10px"><div><label for="r_pick">Recent payment (sample)</label><select id="r_pick" data-f="r_pick" style="width:100%"><option value="">Enter manually</option><option value="4999|refund.desk@ybl|UTR406712345678|2026-12-18T21:40" ${F.r_pick&&F.r_pick.startsWith("4999")?"selected":""}>₹4,999 · Refund Desk</option><option value="12000|amit.verma92@okicici|UTR406799900112|2026-12-17T11:05" ${F.r_pick&&F.r_pick.startsWith("12000")?"selected":""}>₹12,000 · Amit Verma</option></select></div>
+${fld("r_amt","Amount (₹)","",'inputmode="numeric"')}${fld("r_to","Recipient UPI ID or name")}${fld("r_utr","UTR / reference number")}<div><label for="r_time">Date and time</label><input id="r_time" data-f="r_time" type="datetime-local" value="${fv("r_time")}"></div></div></div>
+<div class="panel"><h3>2. Evidence</h3>${S.rmsg?`<p class="mu" style="margin:6px 0">Reused from your scam check: <i>“${esc(S.rmsg.slice(0,70))}${S.rmsg.length>70?"…":""}”</i></p>`:""}<label class="drop" style="margin-top:8px"><input type="file" id="evf" accept="image/*" multiple>${ic("up")}<div><b>Attach screenshots</b></div></label><div class="thumbs">${S.ev.map(s=>`<img src="${s}" alt="Evidence preview">`).join("")}</div></div></div>
+<div class="stack"><div class="panel"><h3>3. Complaint draft</h3><textarea id="draft" readonly style="min-height:240px;margin-top:10px" aria-label="Complaint draft"></textarea><p class="mu" style="margin:8px 0">Draft only. Nothing has been submitted.</p>${S.cerr?`<div class="err" role="alert">${esc(S.cerr)}</div>`:""}<div class="row"><button class="btn" data-act="copy">Copy draft</button>${c?"":'<button class="btn pri" data-act="mkcase">Prepare case</button>'}</div></div>
+</div></div>${stat}</div>`};
+
+/* ----- shell, routing, events ----- */
+function cur(){const h=(location.hash||"#overview").slice(1);return V[h]?h:"overview"}
+function shell(){$("#side").innerHTML=NAV.map(k=>`<a href="#${k}" data-k="${k}">${ic(NI[k])}<span>${t(NK[k])}</span></a>`).join("")+`<hr><button class="btn" data-act="chat" style="justify-content:flex-start">${ic("chat")}${t("saathi")}</button><hr><div class="mu">Prototype · mock data only. Translations are drafts.</div>`;
+$("#bnav").innerHTML=NAV.map(k=>`<a href="#${k}" data-k="${k}">${ic(NI[k])}<span>${t(NK[k])}</span></a>`).join("");$("#fab").innerHTML=ic("chat")+t("saathi")}
+function mark(){$$("#side a,#bnav a").forEach(a=>a.getAttribute("data-k")===cur()?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function draw(foc){try{$("#main").innerHTML=V[cur()]()}catch(x){console.error(x);$("#main").innerHTML='<div class="panel"><h2>Something went wrong</h2><p class="mu">Reload the page and try again.</p></div>'}
+$("#chat").innerHTML=S.chat?`<div class="chatbox" role="dialog" aria-labelledby="ch"><h3 id="ch">Saathi assistant</h3><p class="mu" style="margin:8px 0">Voice and chat in 12 languages arrives with the conversational module. This button is its integration point; no assistant is running in this prototype.</p><button class="btn" data-act="chat">Close</button></div>`:"";
+mark();if(foc){$("#main").focus();window.scrollTo(0,0)}upDraft();const sh=$("#sheet");if(sh)sh.focus()}
+function readImg(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+function prefill(o){Object.assign(F,o);S.cerr=""}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act,I=S.I,D=el.dataset;
+if(a==="goto")go(D.v,D.t);
+else if(a==="ptab"||a==="ctab"){S.tab[{ptab:"protection",ctab:"cases"}[a]]=D.t;draw()}
+else if(a==="tab"){S.ck.tab=D.t;S.ck.res=null;S.ck.err="";S.ck.file=null;F.ctext="";draw()}
+else if(a==="run")run();
+else if(a==="sample"){const c=S.ck;if(c.tab==="msg"||c.tab==="link"){F.ctext=SAMPLES[c.tab];c.res=null}else c.file="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='#eee'/><path d='M20 20h40v40H20zM100 20h40v40h-40zM20 100h40v40H20zM80 80h20v20H80zM110 110h30v30h-30z' fill='#222'/></svg>");draw()}
+else if(a==="reset"){F.ctext="";Object.assign(S.ck,{res:null,err:"",file:null});draw()}
+else if(a==="sel"){S.sel=+D.i;draw()}
+else if(a==="payee"){doPayee(($("#upi").value||"").trim());draw()}
+else if(a==="psample"){doPayee(D.id);draw()}
+else if(a==="rec"){I.rec=+D.i;draw()}
+else if(a==="pay"){const n=fn("iamt",0);if(!(n>0&&n<=100000)){I.err="Enter an amount between ₹1 and ₹1,00,000.";return draw()}I.err="";I.stage=flags().fl.length?"sheet":"ok";draw()}
+else if(a==="cancelpay"){const f=flags();I.rc={amt:f.amt,to:f.rc.n,reason:f.fl[0],ref:"SS-SIM-"+(1001+S.n++)};I.stage="cancel";log("intercept","stop",`${inr(f.amt)} to ${f.rc.n} cancelled`);S.act[0].ref=I.rc.ref;draw()}
+else if(a==="cont"){const f=flags();I.last={amt:f.amt,to:f.rc.id,utr:"SIM"+(4067000000+S.n++)};I.stage="cont";log("intercept","careful",`Continued: ${inr(f.amt)} to ${f.rc.n} after warning`);draw()}
+else if(a==="rep"){const l=I.last;prefill({r_amt:String(l.amt),r_to:l.to,r_utr:l.utr,r_time:new Date().toISOString().slice(0,16)});go("cases","rec")}
+else if(a==="again"){S.I={rec:0,stage:"form",err:"",rc:null,last:null};draw()}
+else if(a==="verify"){S.I.stage="form";S.tab.protection="payee";doPayee(RECS[I.rec].id);draw()}
+else if(a==="filter"){S.filter=D.id;draw()}
+else if(a==="chat"){S.chat=!S.chat;draw()}
+else if(a==="mkcase"){if(!(fn("r_amt",0)>0)||!(F.r_to||"").trim()){S.cerr="Add the amount and recipient first.";return draw()}S.cerr="";const id="CASE-DEMO-"+(101+S.n++);S.cases.unshift({id,status:"draft",ref:"",tl:["Complaint draft prepared by you (in this app)"]});log("recovery","",`${inr(fn("r_amt",0))} to ${F.r_to} · ${id}`);draw()}
+else if(a==="recref"){const r=(F.refno||"").trim();if(r.length<4){S.cerr="Enter the reference exactly as you received it.";return draw()}S.cerr="";const c=S.cases[0];c.status="ref";c.ref=r;c.tl.push("Complaint reference recorded by you (not verified by this app)");draw()}
+else if(a==="copy"){const d=$("#draft");d.select();try{navigator.clipboard.writeText(d.value)}catch(x){}el.textContent="Copied"}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("mark.f")){e.preventDefault();e.target.click()}
+if(e.key==="Escape"){if(S.chat){S.chat=false;draw()}else if(S.I.stage==="sheet"&&cur()==="protection"){S.I.stage="form";draw()}}});
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.f;if(!k)return;F[k]=el.value;
+if(el.hasAttribute("data-live")){const id=el.id,p=el.selectionStart;draw();const n=$("#"+id);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}}else if(k.indexOf("r_")===0)upDraft()});
+document.addEventListener("change",e=>{const el=e.target,k=el.dataset&&el.dataset.f;
+if(k==="r_pick"){const v=el.value.split("|");if(v.length>1)prefill({r_amt:v[0],r_to:v[1],r_utr:v[2],r_time:v[3]});draw()}
+if(el.id==="file")readImg(el.files[0],u=>{S.ck.file=u;S.ck.res=null;draw()});
+if(el.id==="evf")[...el.files].forEach(f=>readImg(f,u=>{S.ev.push(u);draw()}))});
+window.addEventListener("hashchange",()=>draw(true));
+function setTheme(v){theme=v;store.set("ss-theme",v);v==="system"?document.documentElement.removeAttribute("data-theme"):document.documentElement.setAttribute("data-theme",v)}
+function setLang(v){lang=v;store.set("ss-lang",v);document.documentElement.lang=v==="hg"?"en":v;shell();draw()}
+$("#lang").innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("");
+$("#lang").onchange=e=>setLang(e.target.value);$("#theme").onchange=e=>setTheme(e.target.value);
+try{lang=store.get("ss-lang","en");if(!I18N[lang])lang="en";theme=store.get("ss-theme","system");if(!["system","light","dark"].includes(theme))theme="system"}catch(x){lang="en";theme="system"}
+try{$("#lang").value=lang;$("#theme").value=theme;setTheme(theme)}catch(x){console.error(x)}
+setLang(lang);
+</script>
+</body>
+</html>

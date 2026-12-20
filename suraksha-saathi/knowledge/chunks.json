@@ -1,0 +1,212 @@
+[
+  {
+    "id": "RBI-kyc",
+    "topic": "kyc",
+    "agency": "RBI",
+    "title": "Frauds in the name of KYC updation",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57244",
+    "excerpt": "In the event of receiving any request for KYC updation, directly contact their bank/ financial institution for confirmation/ assistance. Obtain contact number/ customer care phone number of the bank/ financial institution only through its official website/ sources.",
+    "context": "KYC update bank account blocked freeze urgent धमकी",
+    "extraction": "text"
+  },
+  {
+    "id": "RBI-recovery",
+    "topic": "recovery",
+    "agency": "RBI",
+    "title": "Frauds in the name of KYC updation",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57244",
+    "excerpt": "In case of financial cyber frauds, members of public should immediately lodge a complaint on the National Cyber Crime Reporting Portal ( www.cybercrime.gov.in ) or through cybercrime helpline (1930).",
+    "context": "Lost money fraud report cybercrime helpline पैसे कट गए शिकायत",
+    "extraction": "text"
+  },
+  {
+    "id": "RBI-bank",
+    "topic": "bank",
+    "agency": "RBI",
+    "title": "Frauds in the name of KYC updation",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57244",
+    "excerpt": "Inform their bank/ financial institution immediately in case of any cyber fraud incident.",
+    "context": "Notify bank after unauthorized payment fraud",
+    "extraction": "text"
+  },
+  {
+    "id": "DoT-telecom",
+    "topic": "telecom",
+    "agency": "DoT",
+    "title": "Calls threatening mobile disconnection",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2016613&lang=2&reg=48",
+    "excerpt": "The DoT does not authorise anyone to make such call on its behalf and has advised people to stay vigilant and asked not to share any information on receiving such calls.",
+    "context": "Fake DoT call disconnect SIM mobile number बंद",
+    "extraction": "text"
+  },
+  {
+    "id": "DoT-report",
+    "topic": "report",
+    "agency": "DoT",
+    "title": "Calls threatening mobile disconnection",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2016613&lang=2&reg=48",
+    "excerpt": "The DoT has advised citizens to report such fraud communications at ‘Chakshu-Report Suspected Fraud Communications’ facility of Sanchar Saathi portal ( www.sancharsaathi.gov.in ).",
+    "context": "Report suspicious telecom calls Chakshu Sanchar Saathi",
+    "extraction": "text"
+  },
+  {
+    "id": "CERT-otp",
+    "topic": "otp",
+    "agency": "CERT-In",
+    "title": "Cyber security for senior citizens",
+    "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf#page=6",
+    "excerpt": "Don't share your online banking PIN/ OTPs with anyone.",
+    "context": "OTP PIN bank password share ओटीपी बताओ",
+    "extraction": "text"
+  },
+  {
+    "id": "CERT-smishing",
+    "topic": "smishing",
+    "agency": "CERT-In",
+    "title": "Cyber security for senior citizens",
+    "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf#page=8",
+    "excerpt": "Avoid clicking unfamiliar links received through messages. It may steal your personal data from your mobile. Always verify the authenticity of the message.",
+    "context": "SMS scam bank alert malicious link message",
+    "extraction": "text"
+  },
+  {
+    "id": "CERT-prize",
+    "topic": "prize",
+    "agency": "CERT-In",
+    "title": "Cyber security for senior citizens",
+    "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf#page=8",
+    "excerpt": "Avoid replying to unknown numbers or engaging with prize/lottery claims.",
+    "context": "Lottery prize scam इनाम",
+    "extraction": "text"
+  },
+  {
+    "id": "CERT-qr",
+    "topic": "qr",
+    "agency": "CERT-In",
+    "title": "Cyber security for senior citizens",
+    "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf#page=9",
+    "excerpt": "Do not scan QR codes received from strangers through chats/ emails. Before scanning, ensure the QR code is legitimate and not altered, and verify whether it is covered with any fraudulent sticker.",
+    "context": "Fake QR code scan fraud sticker payment क्यूआर",
+    "extraction": "text"
+  },
+  {
+    "id": "CERT-domain",
+    "topic": "domain",
+    "agency": "CERT-In",
+    "title": "Cyber security for senior citizens",
+    "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf#page=9",
+    "excerpt": "Always check for spelling mistakes and verify the domain names in URLs. Do not click on shortened URLs without validating the original URL.",
+    "context": "Suspicious URL website domain misspelling shortened link",
+    "extraction": "text"
+  },
+  {
+    "id": "LOAN-phishing",
+    "topic": "phishing",
+    "agency": "CERT-In",
+    "title": "Digital Safety Compass Handbook",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=4",
+    "excerpt": "Scammers create fake websites and steal personal information such as banking details, card details, personal information. Be cautious while clicking on links & attachments in emails received from strangers. Never share sensitive details like passwords or PINs via email or text.",
+    "context": "Phishing fake website bank login password नकली लिंक",
+    "extraction": "text"
+  },
+  {
+    "id": "LOAN-request",
+    "topic": "request",
+    "agency": "CERT-In",
+    "title": "Digital Safety Compass Handbook",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=14",
+    "excerpt": "Verify urgent payment requests through direct communication or unique personal questions. You don't need a UPI PIN or OTP to receive money.",
+    "context": "Suspicious UPI collect request urgent payment pay money receive",
+    "extraction": "text"
+  },
+  {
+    "id": "LOAN-loan",
+    "topic": "loan",
+    "agency": "CERT-In",
+    "title": "Digital Safety Compass Handbook",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=16",
+    "excerpt": "Legitimate lenders don’t request upfront fees. Avoid those demanding payment before loan disbursement. Be cautious of unsolicited loan offers promising guaranteed approval without credit checks.",
+    "context": "Fake instant loan app advance processing fees कर्ज",
+    "extraction": "text"
+  },
+  {
+    "id": "LOAN-investment",
+    "topic": "investment",
+    "agency": "CERT-In",
+    "title": "Digital Safety Compass Handbook",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=17",
+    "excerpt": "The fraudulent trading app scam involves creating deceptive apps to trick investors, promising high returns with low risk to lure you into investing.",
+    "context": "Trading app guaranteed investment returns profit निवेश",
+    "extraction": "text"
+  },
+  {
+    "id": "NPCI2-payee",
+    "topic": "payee",
+    "agency": "NPCI",
+    "title": "MyUPI payment help",
+    "url": "https://www.npci.org.in/product/myupi.html",
+    "excerpt": "Paying someone for the first time or sending a large amount? Before you pay, know more information of the payee / beneficiary - enter their UPI ID or upload their QR - and MyUPI shows helpful details, like whether they're active on UPI based on recent transactions, etc.",
+    "context": "Check payee UPI ID merchant beneficiary before paying किसे पैसे भेजें",
+    "extraction": "text"
+  },
+  {
+    "id": "NPCI2-dispute",
+    "topic": "dispute",
+    "agency": "NPCI",
+    "title": "MyUPI payment help",
+    "url": "https://www.npci.org.in/product/myupi.html",
+    "excerpt": "Got a complaint regarding a UPI payment - money left your account, but the other person didn’t get it, it’s stuck, or you were charged twice? Report it in MyUPI, and you can also add supporting proof like a transaction screenshot. MyUPI sends your case to your bank/Issuer so they can act on it faster, and gives you a reference number (CRN) to track it.",
+    "context": "Failed UPI transaction money debited not credited complaint",
+    "extraction": "text"
+  },
+  {
+    "id": "MHA-arrest-report",
+    "topic": "arrest-report",
+    "agency": "MHA",
+    "title": "Alert on impersonation and digital arrest",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570&lang=2&reg=48",
+    "excerpt": "On receipt of such calls, the citizens should immediately report the incident on cybercrime helpline number 1930 or www.cybercrime.gov.in for assistance.",
+    "context": "Report digital arrest extortion call police",
+    "extraction": "text"
+  },
+  {
+    "id": "NPCI-receive",
+    "topic": "receive",
+    "agency": "NPCI",
+    "title": "Fraud awareness",
+    "url": "https://www.npci.org.in/fraud-awareness",
+    "excerpt": "scanning a QR code and entering a UPI PIN is only meant for making payments, not receiving them.",
+    "context": "Cashback reward refund receive money UPI PIN QR code पैसे पाने के लिए",
+    "extraction": "manual transcription"
+  },
+  {
+    "id": "I4C-arrest",
+    "topic": "arrest",
+    "agency": "I4C",
+    "title": "NCTAU TAU/ADV/003 · Digital arrest · 6 March 2025",
+    "url": "https://cybercrime.gov.in/pdf/Advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf#page=1",
+    "excerpt": "Scammers posing as law enforcement personnel often use threats of \"digital arrest\" to pressure victims. Real law enforcement won't arrest you digitally.",
+    "context": "Fake police CBI digital arrest video call threats डिजिटल गिरफ्तारी",
+    "extraction": "manual transcription"
+  },
+  {
+    "id": "PROOF-proof",
+    "topic": "proof",
+    "agency": "RBI Ombudsman, Mumbai II",
+    "title": "Fraud Awareness · Fake Payment Screenshot / Spoofing",
+    "url": "https://cdn.s3waas.gov.in/s33493894fa4ea036cfc6433c3e2ee63b0/uploads/2022/10/2022101035.pdf#page=84",
+    "excerpt": "At the end of the day, Raju cross-checked his shop account for reconciliation and found that one payment was not yet received in his account. Now he realized that he was duped by showing a fake screenshot.",
+    "context": "Fake payment proof screenshot receipt successful UPI payment confirmation verify credit फर्जी भुगतान स्क्रीनशॉट",
+    "extraction": "manual transcription"
+  },
+  {
+    "id": "PROOF-settlement",
+    "topic": "settlement",
+    "agency": "RBI Ombudsman, Mumbai II",
+    "title": "Fraud Awareness · Fake Payment Screenshot / Spoofing",
+    "url": "https://cdn.s3waas.gov.in/s33493894fa4ea036cfc6433c3e2ee63b0/uploads/2022/10/2022101035.pdf#page=84",
+    "excerpt": "Don't conclude financial transaction without actual receipt of fund.",
+    "context": "Payment screenshot proof verify bank credit before handing over goods receipt",
+    "extraction": "manual transcription"
+  }
+]

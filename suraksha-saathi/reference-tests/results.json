@@ -1,0 +1,275 @@
+[
+  {
+    "name": "Paytm SDK",
+    "time": 0,
+    "crops": [
+      [
+        149,
+        453,
+        305,
+        38
+      ]
+    ],
+    "edit": [
+      459,
+      450,
+      99,
+      52
+    ],
+    "sha256": "776b9025f2367cdc24d6ab7c707912044de5400d8877d4241141c70aaf60d7f4",
+    "page": "https://business.paytm.com/all-in-one-sdk",
+    "asset": "https://business.paytm.com/s3assets/images/all-in-one-sdk/retina/slider-img5_mobile@2x.png",
+    "reference": {
+      "confidence": 74,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Recipient",
+        "Date"
+      ],
+      "regions": 0,
+      "overlap": 0,
+      "correlatedOverlap": false,
+      "reasons": [],
+      "alert": false
+    },
+    "edited": {
+      "confidence": 73,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Recipient",
+        "Date"
+      ],
+      "regions": 1,
+      "overlap": 1,
+      "correlatedOverlap": false,
+      "reasons": [
+        "A rectangular contrast boundary surrounds text within a line."
+      ],
+      "alert": false
+    }
+  },
+  {
+    "name": "PhonePe UPI123Pay",
+    "time": 0,
+    "crops": [
+      [
+        21,
+        352,
+        74,
+        20
+      ],
+      [
+        21,
+        373,
+        90,
+        17
+      ]
+    ],
+    "edit": [
+      115,
+      371,
+      68,
+      29
+    ],
+    "sha256": "5213c4f0afe2fa1b06b69be0aa401fdd32f84992a0c52d2dfccc8bf7d2fef077",
+    "page": "https://www.phonepe.com/press/phonepe-launches-upi-payments-for-indias-feature-phone-users",
+    "asset": "https://www.phonepe.com/pressstatic/step_5_8654db2c6f.png",
+    "reference": {
+      "confidence": 94,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Date",
+        "Time",
+        "Transaction reference"
+      ],
+      "regions": 0,
+      "overlap": 0,
+      "correlatedOverlap": false,
+      "reasons": [],
+      "alert": false
+    },
+    "edited": {
+      "confidence": 94,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Date",
+        "Time",
+        "Transaction reference"
+      ],
+      "regions": 1,
+      "overlap": 1,
+      "correlatedOverlap": true,
+      "reasons": [
+        "A rectangular contrast boundary surrounds text within a line. Both text edges are vertically displaced from the neighboring word."
+      ],
+      "alert": true
+    }
+  },
+  {
+    "name": "PhonePe iPhone",
+    "time": 19.166667,
+    "crops": [
+      [
+        63,
+        86,
+        153,
+        14
+      ]
+    ],
+    "edit": [
+      218,
+      85,
+      52,
+      23
+    ],
+    "sha256": "d3ed11dfb220720b6c8919626eccd3671a88af4e489867e377ff3768fdb176fe",
+    "page": "https://www.phonepe.com/how_to_pay/",
+    "asset": "https://website.phonepe.com/how_to_pay/videos/pay_with_phonepe_iPhone.mp4",
+    "reference": {
+      "confidence": 85,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Transaction reference"
+      ],
+      "regions": 1,
+      "overlap": 0,
+      "correlatedOverlap": false,
+      "reasons": [],
+      "alert": false
+    },
+    "edited": {
+      "confidence": 83,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Transaction reference"
+      ],
+      "regions": 2,
+      "overlap": 1,
+      "correlatedOverlap": true,
+      "reasons": [
+        "A rectangular contrast boundary surrounds text within a line. Baseline differs from adjacent words."
+      ],
+      "alert": true
+    }
+  },
+  {
+    "name": "PhonePe checkout",
+    "time": 38.726021,
+    "crops": [
+      [
+        238,
+        266,
+        124,
+        28
+      ]
+    ],
+    "edit": [
+      365,
+      263,
+      88,
+      38
+    ],
+    "sha256": "fa8926e7de2159f02da19e58ad52aaae853ab4edffc67c6e868811476d060628",
+    "page": "https://www.phonepe.com/how_to_pay/",
+    "asset": "https://website.phonepe.com/how_to_pay/videos/webflow_optimized.mp4",
+    "reference": {
+      "confidence": 92,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Recipient",
+        "Date",
+        "Time"
+      ],
+      "regions": 0,
+      "overlap": 0,
+      "correlatedOverlap": false,
+      "reasons": [],
+      "alert": false
+    },
+    "edited": {
+      "confidence": 94,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Recipient",
+        "Date",
+        "Time"
+      ],
+      "regions": 1,
+      "overlap": 1,
+      "correlatedOverlap": false,
+      "reasons": [
+        "A rectangular contrast boundary surrounds text within a line."
+      ],
+      "alert": false
+    }
+  },
+  {
+    "name": "Google Pay India developer response",
+    "time": 0,
+    "crops": [
+      [
+        151,
+        864,
+        403,
+        38
+      ]
+    ],
+    "edit": [
+      563,
+      858,
+      157,
+      65
+    ],
+    "sha256": "da07ada41b9d02df4173960c25d08c68968529662094bc4a7f70c81a29c8a24f",
+    "page": "https://developers.google.com/pay/india/api/web/getting-started",
+    "asset": "https://developers.google.com/static/pay/india/api/images/web-pay-4.png",
+    "reference": {
+      "confidence": 77,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Recipient",
+        "Date"
+      ],
+      "regions": 2,
+      "overlap": 0,
+      "correlatedOverlap": false,
+      "reasons": [],
+      "alert": false
+    },
+    "edited": {
+      "confidence": 77,
+      "claim": true,
+      "status": true,
+      "missing": [
+        "Amount",
+        "Recipient",
+        "Date"
+      ],
+      "regions": 3,
+      "overlap": 1,
+      "correlatedOverlap": false,
+      "reasons": [
+        "Baseline differs from adjacent words."
+      ],
+      "alert": false
+    }
+  }
+]

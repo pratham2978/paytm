@@ -1,0 +1,146 @@
+[
+  {
+    "kind": "text",
+    "language": "en",
+    "risk": "high",
+    "ms": 343,
+    "citations": [
+      "CERT-otp"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "text",
+    "language": "en",
+    "risk": "inconclusive",
+    "ms": 100,
+    "citations": [
+      "CERT-otp"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "text",
+    "language": "en",
+    "risk": "inconclusive",
+    "ms": 29,
+    "citations": [],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "text",
+    "language": "en",
+    "risk": "inconclusive",
+    "ms": 17,
+    "citations": [],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "text",
+    "language": "hi",
+    "risk": "high",
+    "ms": 140,
+    "citations": [
+      "CERT-otp"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "text",
+    "language": "hg",
+    "risk": "high",
+    "ms": 155,
+    "citations": [
+      "RBI-kyc",
+      "LOAN-phishing"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "text",
+    "language": "en",
+    "risk": "high",
+    "ms": 79,
+    "citations": [
+      "CERT-otp"
+    ],
+    "groq": "blocked_input",
+    "requests": 0
+  },
+  {
+    "kind": "url",
+    "language": "en",
+    "risk": "high",
+    "ms": 78,
+    "citations": [
+      "CERT-domain",
+      "LOAN-phishing"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "qr",
+    "language": "hi",
+    "risk": "inconclusive",
+    "ms": 82,
+    "citations": [
+      "CERT-qr",
+      "NPCI-receive"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "payee",
+    "language": "hg",
+    "risk": "inconclusive",
+    "ms": 82,
+    "citations": [
+      "NPCI2-payee"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "screenshot",
+    "language": "en",
+    "risk": "high",
+    "ms": 86,
+    "citations": [
+      "PROOF-settlement",
+      "PROOF-proof"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "recovery",
+    "language": "en",
+    "risk": "review",
+    "ms": 66,
+    "citations": [
+      "RBI-recovery",
+      "RBI-bank"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  },
+  {
+    "kind": "intercept",
+    "language": "en",
+    "risk": "high",
+    "ms": 80,
+    "citations": [
+      "CERT-otp"
+    ],
+    "groq": "not_configured",
+    "requests": 0
+  }
+]
