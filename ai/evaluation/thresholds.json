@@ -1,0 +1,11 @@
+{
+  "photo_verification": {
+    "minimum_precision_target": 0.95,
+    "accept_threshold": null,
+    "experimental_candidate_threshold": 0.89,
+    "experimental_precision": 1.0,
+    "experimental_recall": 1.0,
+    "fallback_decision": "HUMAN_REVIEW",
+    "requires_human_approval_before_production": true
+  }
+}

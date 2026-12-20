@@ -1,0 +1,15 @@
+.env
+.env.production
+api/.env
+api/.env.production
+ai/.env
+ai/.env.production
+web/.env
+web/.env.production
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+eval/results/*.json

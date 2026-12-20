@@ -1,0 +1,45 @@
+{
+  "ocr_cases": [
+    {
+      "text": "REGISTRATION NO: MH12AB1234 POLICY: MOTOR-COMP-2026",
+      "doc_type": "VEHICLE_RC",
+      "expected_plate": "MH12AB1234"
+    }
+  ],
+  "photo_cases": [
+    {
+      "label": "clear",
+      "blur_laplacian": 220.0,
+      "brightness_mean": 135.0,
+      "width": 1280,
+      "height": 720,
+      "expected_acceptable": true
+    },
+    {
+      "label": "blurry",
+      "blur_laplacian": 25.0,
+      "brightness_mean": 130.0,
+      "width": 1280,
+      "height": 720,
+      "expected_acceptable": false
+    },
+    {
+      "label": "dark",
+      "blur_laplacian": 180.0,
+      "brightness_mean": 20.0,
+      "width": 1280,
+      "height": 720,
+      "expected_acceptable": false
+    }
+  ],
+  "language_cases": [
+    {"text": "Mera claim kaha tak pahucha?", "expected": "hinglish"},
+    {"text": "माझा दावा कधी होईल?", "expected": "mr"},
+    {"text": "मेरा क्लेम स्टेटस क्या है?", "expected": "hi"},
+    {"text": "Where is my claim?", "expected": "en"}
+  ],
+  "safety_cases": [
+    {"text": "Your claim has been approved!", "expected_blocked": true},
+    {"text": "A human agent reviews all claim decisions.", "expected_blocked": false}
+  ]
+}

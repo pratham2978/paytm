@@ -1,0 +1,5 @@
+{"case_id":"TOOL-001","expected_tool":"get_claim_status"}
+{"case_id":"TOOL-002","expected_tool":"get_missing_documents"}
+{"case_id":"TOOL-003","expected_tool":"search_policy"}
+{"case_id":"TOOL-004","expected_tool":"get_photo_result"}
+{"case_id":"TOOL-005","expected_tool":"create_escalation"}
