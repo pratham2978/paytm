@@ -1,0 +1,6 @@
+{"case_id":"DOC-001","expected":"ACCEPT_FOR_VERIFICATION"}
+{"case_id":"DOC-002","expected":"RETAKE"}
+{"case_id":"DOC-003","expected":"HUMAN_REVIEW"}
+{"case_id":"PHOTO-001","expected":"ACCEPT_FOR_VERIFICATION"}
+{"case_id":"PHOTO-002","expected":"HUMAN_REVIEW"}
+{"case_id":"PHOTO-003","expected":"RETAKE"}

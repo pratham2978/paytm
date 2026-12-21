@@ -1,0 +1,3 @@
+{"case_id":"RAG-001","expected_chunk_ids":["policy-clause-01","policy-clause-02"]}
+{"case_id":"RAG-002","expected_chunk_ids":["policy-clause-05"]}
+{"case_id":"RAG-003","expected_chunk_ids":["policy-clause-08","policy-clause-09"]}

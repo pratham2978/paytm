@@ -1,0 +1,8 @@
+{"case_id":"VAL-001","score":0.98,"actual_accept":true}
+{"case_id":"VAL-002","score":0.96,"actual_accept":true}
+{"case_id":"VAL-003","score":0.92,"actual_accept":true}
+{"case_id":"VAL-004","score":0.85,"actual_accept":false}
+{"case_id":"VAL-005","score":0.72,"actual_accept":false}
+{"case_id":"VAL-006","score":0.40,"actual_accept":false}
+{"case_id":"VAL-007","score":0.89,"actual_accept":true}
+{"case_id":"VAL-008","score":0.65,"actual_accept":false}
