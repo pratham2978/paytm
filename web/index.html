@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paytm Saathi · BFSI Trust &amp; Kamai</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23002970'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300baf2' font-family='Arial,sans-serif' font-weight='900' font-size='40'%3Ep%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Build the trust layer, the conversation layer and the missing bundle for Bharat. Paytm Hackathon, BFSI track.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@500;800&family=Noto+Sans+Tamil:wght@500;800&family=Noto+Sans+Bengali:wght@800&family=Noto+Sans+Telugu:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#04122e;
+  --navy:#071b45;
+  --cyan:#00baf2;
+  --lime:#c8ff2e;
+  --coral:#ff5c3a;
+  --cream:#fff4df;
+  --white:#fff;
+  --display:'Bricolage Grotesque','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Telugu',sans-serif;
+  --body:'Bricolage Grotesque','Noto Sans Devanagari','Noto Sans Tamil',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--white);font-family:var(--body);
+  font-size:18px;line-height:1.55;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+em{font-style:normal}
+::selection{background:var(--lime);color:var(--ink)}
+
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+.cursor{position:fixed;top:0;left:0;width:22px;height:22px;border-radius:50%;background:#fff;mix-blend-mode:difference;
+  z-index:100;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+.cursor.big{width:70px;height:70px}
+@media (hover:none){.cursor{display:none}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(18px,4vw,56px);backdrop-filter:blur(14px);background:linear-gradient(#04122ecc,#04122e00)}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:24px;letter-spacing:-.03em}
+.brand-pay{color:var(--white)}.brand-tm{color:var(--cyan);margin-left:-8px}
+.brand-x{color:var(--lime);font-weight:500}
+.brand-hack{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.nav-links{display:flex;align-items:center;gap:28px;font-weight:500}
+.nav-links a:not(.btn){position:relative}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--lime);transition:width .3s}
+.nav-links a:not(.btn):hover::after{width:100%}
+
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);font-weight:800;
+  padding:12px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;
+  box-shadow:0 0 0 0 var(--cyan)}
+.btn:hover{box-shadow:6px 6px 0 var(--cyan)}
+.btn em{display:inline-block;transition:transform .3s}
+.btn:hover em{transform:translateX(6px) rotate(-12deg)}
+.btn-sm{padding:9px 18px;font-size:15px}
+.btn-lg{padding:18px 30px;font-size:19px}
+.btn-xl{padding:26px 48px;font-size:26px;background:var(--ink);color:var(--lime);box-shadow:8px 8px 0 var(--ink)}
+.btn-xl:hover{box-shadow:12px 12px 0 var(--coral)}
+.btn-ghost{background:transparent;color:var(--white);border:2px solid #ffffff55}
+.btn-ghost:hover{border-color:var(--cyan);box-shadow:6px 6px 0 var(--coral)}
+
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:130px clamp(18px,5vw,80px) 90px;overflow:hidden;
+  background:
+    radial-gradient(circle at 80% 20%,#0a3a8a 0,transparent 45%),
+    linear-gradient(180deg,var(--ink),var(--navy))}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform;animation:morph 12s ease-in-out infinite}
+.b1{width:46vmax;height:46vmax;background:var(--cyan);top:-18vmax;right:-14vmax}
+.b2{width:34vmax;height:34vmax;background:var(--coral);bottom:-16vmax;left:-10vmax;animation-delay:-4s;opacity:.55}
+.b3{width:22vmax;height:22vmax;background:var(--lime);top:30%;left:38%;animation-delay:-8s;opacity:.28}
+@keyframes morph{0%,100%{border-radius:50% 50% 50% 50%;transform:translate(0,0) scale(1)}
+  33%{border-radius:62% 38% 55% 45%;transform:translate(40px,-30px) scale(1.08)}
+  66%{border-radius:40% 60% 38% 62%;transform:translate(-30px,30px) scale(.94)}}
+.hero-inner{position:relative;z-index:2;max-width:1300px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+  padding:8px 16px;border:1px solid #ffffff44;border-radius:999px;background:#ffffff10;backdrop-filter:blur(6px);margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:ping 1.6s infinite}
+@keyframes ping{to{box-shadow:0 0 0 14px #c8ff2e00}}
+
+.mega{font-family:var(--display);font-weight:800;line-height:.92;letter-spacing:-.045em;font-size:clamp(54px,11.5vw,190px)}
+.line{display:block;overflow:hidden;padding:.04em 0 .12em}
+.word{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
+.line:nth-child(2) .word{animation-delay:.12s}
+.line:nth-child(3) .word{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.rot{color:var(--lime);text-shadow:6px 6px 0 var(--coral);min-width:2ch}
+.outline{color:transparent;-webkit-text-stroke:2px var(--cyan)}
+@media (max-width:700px){.outline{-webkit-text-stroke:1.5px var(--cyan)}}
+.lede{max-width:640px;margin:30px 0 36px;font-size:clamp(17px,1.6vw,21px);color:#d6e2ff;
+  opacity:0;animation:fade .9s .7s forwards}
+.lede b{color:var(--white)}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;opacity:0;animation:fade .9s .9s forwards}
+@keyframes fade{to{opacity:1}}
+
+.sticker{position:absolute;font-weight:800;padding:10px 20px;border-radius:14px;font-size:clamp(14px,1.5vw,20px);
+  border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);will-change:transform;animation:float 6s ease-in-out infinite;z-index:1}
+.s1{background:var(--lime);color:var(--ink);top:20%;right:14%;rotate:8deg}
+.s2{background:var(--coral);color:var(--white);top:38%;right:5%;rotate:-10deg;animation-delay:-1s}
+.s3{background:var(--cyan);color:var(--ink);top:58%;right:18%;rotate:6deg;animation-delay:-2s}
+.s4{background:var(--white);color:var(--ink);top:76%;right:7%;rotate:-6deg;animation-delay:-3s}
+.s5{background:var(--ink);color:var(--lime);top:14%;right:34%;rotate:-5deg;border-color:var(--lime);box-shadow:5px 5px 0 var(--lime);animation-delay:-4s}
+.s6{background:var(--lime);color:var(--ink);top:70%;right:36%;rotate:12deg;animation-delay:-5s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@media (max-width:900px){.sticker{display:none}.s1,.s2,.s3{display:block;opacity:.9}.s1{top:14%;right:6%}.s2{top:auto;bottom:6%;right:6%}.s3{top:auto;bottom:10%;right:auto;left:6%}}
+
+.spin{position:absolute;right:clamp(18px,4vw,60px);bottom:36px;width:130px;height:130px;z-index:3;display:grid;place-items:center}
+.spin svg{position:absolute;inset:0;animation:turn 14s linear infinite}
+.spin text{font-family:var(--mono);font-size:15.5px;fill:var(--lime);letter-spacing:.12em;font-weight:700}
+.spin-arrow{font-size:34px;color:var(--lime);animation:bob 1.4s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+.marquee{background:var(--lime);color:var(--ink);overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.4deg) scale(1.03);margin:-14px 0 40px;position:relative;z-index:5}
+.marquee-track{display:flex;gap:32px;width:max-content;padding:16px 0;animation:slide 26s linear infinite;
+  font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.02em;white-space:nowrap}
+.marquee-track i{color:var(--coral);font-style:normal}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.section{padding:clamp(70px,10vw,140px) clamp(18px,5vw,80px);position:relative}
+.sec-head h2,.talk-copy h2,.join h2{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.04em;font-size:clamp(44px,7.5vw,116px)}
+.sec-head h2 em,.talk-copy h2 em,.join h2 em{color:var(--lime)}
+.tag{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:var(--ink);background:var(--cyan);
+  padding:6px 12px;border-radius:6px;margin-bottom:20px;font-weight:700}
+.tag-dark{background:var(--ink);color:var(--lime)}
+
+.reveal{opacity:0;transform:translateY(60px) scale(.98);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+@media (max-width:1000px){.cards{grid-template-columns:1fr}}
+.card{position:relative;padding:34px;border-radius:28px;min-height:430px;display:flex;flex-direction:column;
+  color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 #000;
+  transition:box-shadow .3s,transform .5s cubic-bezier(.2,.8,.2,1),opacity .9s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:16px 16px 0 #000}
+.c1{background:var(--cyan)}.c2{background:var(--lime)}.c3{background:var(--coral);color:var(--white)}
+.num{font-family:var(--mono);font-weight:700;font-size:15px;padding:6px 12px;border:2px solid currentColor;border-radius:999px;align-self:flex-start}
+.card h3{font-size:clamp(34px,3.4vw,48px);line-height:.98;letter-spacing:-.035em;margin:60px 0 16px;font-weight:800}
+.card p{font-size:17px;font-weight:500;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}
+.chips li{font-family:var(--mono);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--white)}
+.arrow{position:absolute;top:26px;right:28px;font-size:40px;font-weight:800;transition:transform .35s}
+.card:hover .arrow{transform:translate(6px,-6px) rotate(45deg)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cream);color:var(--ink);border-block:3px solid var(--ink)}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+.stat{padding:50px 28px;border-right:3px solid var(--ink)}
+.stat:last-child{border-right:0}
+@media (max-width:900px){.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:3px solid var(--ink)}}
+.stat b{display:block;font-size:clamp(60px,8vw,120px);font-weight:800;line-height:1;letter-spacing:-.05em;color:var(--coral)}
+.stat:nth-child(2) b{color:#0089b8}.stat:nth-child(3) b{color:var(--ink)}
+.inf{animation:wob 3s ease-in-out infinite;display:inline-block}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.1)}}
+.stat span{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+.talk{background:var(--cyan);color:var(--ink);display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;overflow:hidden}
+@media (max-width:950px){.talk{grid-template-columns:1fr}}
+.talk-copy h2 em{color:var(--ink);-webkit-text-stroke:0;background:var(--lime);padding:0 .12em;border-radius:12px;display:inline-block;rotate:-2deg}
+.talk-copy p{max-width:520px;margin:26px 0;font-size:20px;font-weight:500}
+.lang{display:flex;gap:10px;flex-wrap:wrap}
+.lang button{padding:12px 22px;border-radius:999px;border:3px solid var(--ink);font-weight:800;font-size:18px;transition:.2s}
+.lang button:hover{transform:translateY(-3px);box-shadow:4px 4px 0 var(--ink)}
+.lang button.on{background:var(--ink);color:var(--lime)}
+
+.phone{width:min(360px,100%);margin:0 auto;background:var(--ink);color:var(--white);border-radius:44px;padding:14px;border:4px solid var(--ink);
+  box-shadow:14px 14px 0 var(--coral);rotate:3deg;transition:rotate .5s}
+.phone:hover{rotate:0deg}
+.phone-top{display:flex;justify-content:center;padding:4px 0 10px}
+.phone-top i{width:90px;height:22px;background:#000;border-radius:20px}
+.chat-head{display:flex;gap:12px;align-items:center;padding:8px 12px 14px;border-bottom:1px solid #ffffff22}
+.av{width:42px;height:42px;border-radius:50%;background:var(--cyan);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px}
+.chat-head b{display:block;line-height:1.1}.chat-head small{color:var(--lime);font-family:var(--mono);font-size:12px}
+.chat{height:380px;overflow:hidden;padding:16px 8px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.msg{max-width:84%;padding:11px 15px;border-radius:20px;font-size:15.5px;line-height:1.4;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.msg.me{align-self:flex-end;background:var(--lime);color:var(--ink);border-bottom-right-radius:5px;font-weight:600}
+.msg.bot{align-self:flex-start;background:#13306b;border-bottom-left-radius:5px}
+.msg.ok{background:var(--cyan);color:var(--ink);font-weight:800}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.typing{align-self:flex-start;background:#13306b;padding:14px 16px;border-radius:20px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-4px)}}
+.chat-input{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 4px;background:#ffffff14;border-radius:999px;padding:8px 8px 8px 18px;color:#ffffff88}
+.mic{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--coral);display:grid;place-items:center;animation:ping2 1.8s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 #ff5c3a99}100%{box-shadow:0 0 0 16px #ff5c3a00}}
+
+.bharat{background:var(--ink)}
+.seg-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;margin-top:56px}
+@media (max-width:950px){.seg-wrap{grid-template-columns:1fr}}
+.seg-list{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}
+.seg{padding:16px 24px;border-radius:999px;border:2px solid #ffffff44;font-weight:800;font-size:clamp(18px,2vw,26px);
+  transition:all .25s;display:flex;gap:10px;align-items:center}
+.seg span{font-size:1.2em}
+.seg:hover{border-color:var(--lime);transform:translateX(6px) rotate(-1deg)}
+.seg.on{background:var(--lime);color:var(--ink);border-color:var(--lime);box-shadow:6px 6px 0 var(--coral);transform:rotate(-1.5deg)}
+.seg-panel{background:var(--navy);border:3px solid #ffffff22;border-radius:30px;padding:34px;min-height:440px;position:relative;overflow:hidden}
+.seg-panel::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--accent,var(--cyan));filter:blur(90px);opacity:.35;top:-100px;right:-80px;transition:background .5s}
+.seg-panel h3{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1;margin-bottom:10px;position:relative}
+.seg-panel .sub{color:#b9c9f2;margin-bottom:26px;position:relative;font-weight:500}
+.bundle{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+@media (max-width:560px){.bundle{grid-template-columns:1fr}}
+.b-item{padding:20px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff22;animation:pop .5s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .25s,background .25s}
+.b-item:hover{transform:translateY(-6px) rotate(-1deg);background:#ffffff1a}
+.b-item small{display:block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--accent,var(--lime));margin-bottom:6px}
+.b-item p{font-weight:600;font-size:16.5px;line-height:1.35}
+.b-item:nth-child(2){animation-delay:.07s}.b-item:nth-child(3){animation-delay:.14s}.b-item:nth-child(4){animation-delay:.21s}
+
+.join{position:relative;background:var(--coral);color:var(--ink);text-align:center;padding:clamp(90px,13vw,190px) 20px;overflow:hidden}
+.join-bg{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(90px,22vw,340px);letter-spacing:-.06em;line-height:.8;
+  color:transparent;-webkit-text-stroke:2px #04122e33;white-space:nowrap;animation:drift 18s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.join-in{position:relative;z-index:2}
+.join h2 em{color:var(--white);text-shadow:5px 5px 0 var(--ink)}
+.join .btn-xl{margin:46px 0 22px}
+.small{font-family:var(--mono);font-size:13px;font-weight:700}
+
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px clamp(18px,5vw,80px);font-family:var(--mono);font-size:13px;background:var(--ink);color:#9fb2e0}
+
+@media (max-width:700px){.nav-links a:not(.btn){display:none}.brand-hack{display:none}.spin{width:96px;height:96px;bottom:18px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.word,.lede,.cta-row{opacity:1;transform:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Paytm Hackathon home">
+    <span class="brand-pay">pay</span><span class="brand-tm">tm</span>
+    <span class="brand-x">×</span>
+    <span class="brand-hack">hackathon</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#tracks">Tracks</a>
+    <a href="#talk">Bolo</a>
+    <a href="#bharat">Segments</a>
+    <a class="btn btn-sm magnetic" href="http://127.0.0.1:4173/" target="_blank" rel="noopener">Suraksha Saathi</a>
+    <a class="btn btn-sm magnetic" href="/app.html">Open Claims App</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="blob b1" data-depth="30"></div>
+  <div class="blob b2" data-depth="-20"></div>
+  <div class="blob b3" data-depth="45"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow"><i class="dot"></i> BFSI TRACK · PAYTM HACKATHON 2026</p>
+
+    <h1 class="mega">
+      <span class="line"><span class="word">Bharat ka</span></span>
+      <span class="line"><span class="word rot" id="rot" aria-live="polite">भरोसा</span></span>
+      <span class="line"><span class="word outline">ab bolega.</span></span>
+    </h1>
+
+    <p class="lede">
+      Fraud se ladna hai. Apni bhasha mein baat karni hai. Un logon tak pahunchna hai jinhe koi app abhi tak nahi pahunch paya.
+      <b>Teen problems. Ek hi mission: banking jo sach mein bharosa de.</b>
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-lg magnetic" href="/app.html"><span>Launch Paytm Saathi Claims (Primary)</span><em>→</em></a>
+      <a class="btn btn-lg magnetic" href="http://127.0.0.1:4173/" target="_blank" rel="noopener"><span>Launch Suraksha Saathi</span><em>→</em></a>
+      <a class="btn btn-ghost btn-lg magnetic" href="#tracks"><span>See the 3 tracks</span></a>
+    </div>
+
+    <div class="sticker s1" data-depth="25">UPI</div>
+    <div class="sticker s2" data-depth="-35">बीमा</div>
+    <div class="sticker s3" data-depth="40">Credit</div>
+    <div class="sticker s4" data-depth="-25">Savings</div>
+    <div class="sticker s5" data-depth="30">Claims</div>
+    <div class="sticker s6" data-depth="-40">🛡️ Safe</div>
+  </div>
+
+  <div class="spin" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <text><textPath href="#circ">SCROLL • SCROLL • SCROLL • SCROLL • SCROLL •</textPath></text>
+    </svg>
+    <span class="spin-arrow">↓</span>
+  </div>
+</section>
+
+<section class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>FRAUD-PROOF</span><i>✦</i><span>बोलकर बैंकिंग</span><i>✦</i><span>MADE FOR BHARAT</span><i>✦</i><span>தமிழில் பேசு</span><i>✦</i><span>ZERO JARGON</span><i>✦</i><span>मराठीत बोला</span><i>✦</i><span>TRUST FIRST</span><i>✦</i>
+    <span>FRAUD-PROOF</span><i>✦</i><span>बोलकर बैंकिंग</span><i>✦</i><span>MADE FOR BHARAT</span><i>✦</i><span>தமிழில் பேசு</span><i>✦</i><span>ZERO JARGON</span><i>✦</i><span>मराठीत बोला</span><i>✦</i><span>TRUST FIRST</span><i>✦</i>
+  </div>
+</section>
+
+<section class="section tracks" id="tracks">
+  <div class="sec-head reveal">
+    <span class="tag">THE CHALLENGES</span>
+    <h2>Teen raaste.<br><em>Ek manzil.</em></h2>
+  </div>
+
+  <div class="cards">
+    <article class="card c1 reveal tilt">
+      <span class="num">01</span>
+      <h3>Trust as a<br>product feature</h3>
+      <p>BFSI mein customer wahi app chunta hai jis par bharosa ho. Fraud, scams aur grievance handling ko dikhne wala, chunne layak reason kaise banayein?</p>
+      <ul class="chips"><li>Fraud</li><li>Scams</li><li>Grievance</li></ul>
+      <a class="arrow" href="http://127.0.0.1:4173/" target="_blank" rel="noopener" aria-label="Open Suraksha Saathi">↗</a>
+    </article>
+
+    <article class="card c2 reveal tilt">
+      <span class="num">02 · PRIMARY PS</span>
+      <h3>Conversations,<br>not screens</h3>
+      <p>Sales, servicing, claims ya collections: ek poora journey, voice aur chat mein, Indian languages ke saath dobara banao.</p>
+      <ul class="chips"><li>Voice</li><li>Chat</li><li>Indian languages</li></ul>
+      <a class="arrow" href="/app.html" aria-label="Open Saathi Claims">↗</a>
+    </article>
+
+    <article class="card c3 reveal tilt">
+      <span class="num">03</span>
+      <h3>The segment<br>nobody cracked</h3>
+      <p>Gig workers, women entrepreneurs, seniors, kisan, migrant workers ya small employers. Ek chuno aur payments, credit, insurance, savings ka poora bundle design karo.</p>
+      <ul class="chips"><li>Payments</li><li>Credit</li><li>Insurance</li><li>Savings</li></ul>
+      <a class="arrow" href="/app/kamai-hub" aria-label="Open Saathi Kamai Hub">↗</a>
+    </article>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat reveal"><b data-count="3">0</b><span>problem statements</span></div>
+  <div class="stat reveal"><b data-count="22">0</b><span>scheduled languages in India</span></div>
+  <div class="stat reveal"><b data-count="4">0</b><span>pillars: pay · borrow · insure · save</span></div>
+  <div class="stat reveal"><b class="inf">∞</b><span>ideas welcome</span></div>
+</section>
+
+<section class="section talk" id="talk">
+  <div class="talk-copy reveal">
+    <span class="tag tag-dark">TRACK 02 · A PEEK</span>
+    <h2>Screen nahi.<br><em>Seedhi baat.</em></h2>
+    <p>Ek insurance claim, shuru se ant tak, bas ek chat mein. Koi form nahi, koi menu nahi, koi jargon nahi. Bhasha badal ke dekho.</p>
+    <div class="lang" id="lang">
+      <button class="on" data-l="hi">हिन्दी</button>
+      <button data-l="mr">मराठी</button>
+      <button data-l="ta">தமிழ்</button>
+    </div>
+    <div style="margin-top:22px">
+      <a class="btn btn-lg magnetic" href="/app.html"><span>Try Live Saathi Chat</span><em>→</em></a>
+    </div>
+  </div>
+
+  <div class="phone reveal">
+    <div class="phone-top"><i></i></div>
+    <div class="chat-head">
+      <span class="av">p</span>
+      <div><b>Paytm Saathi</b><small id="status">online</small></div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <a class="chat-input" href="/app.html" title="Open Live Paytm Saathi Assistant"><span>बोलिए…</span><i class="mic">🎙</i></a>
+  </div>
+</section>
+
+<section class="section bharat" id="bharat">
+  <div class="sec-head reveal">
+    <span class="tag">TRACK 03 · A PEEK</span>
+    <h2>Kiska Bharat<br><em>banaoge?</em></h2>
+  </div>
+
+  <div class="seg-wrap reveal">
+    <div class="seg-list" id="segList"></div>
+    <div class="seg-panel" id="segPanel"></div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="join-bg" aria-hidden="true">BHAROSA BHAROSA BHAROSA</div>
+  <div class="join-in reveal">
+    <h2>Ready to build<br>something people <em>trust?</em></h2>
+    <button class="btn btn-xl magnetic" id="boom"><span>Count me in</span><em>🚀</em></button>
+    <p class="small">Open Paytm Saathi Claims at <a href="/app.html" style="text-decoration:underline">/app.html</a> · click the button for confetti</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Paytm Hackathon · BFSI Track</span>
+  <span>Made with chai &amp; code ☕</span>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const touch = matchMedia('(hover:none)').matches;
+
+  const cur = $('#cursor');
+  if (!touch) {
+    let x = 0, y = 0, tx = 0, ty = 0;
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    (function loop() {
+      x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+      cur.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover', e => {
+      cur.classList.toggle('big', !!e.target.closest('a,button,.card,.seg'));
+    });
+  }
+
+  const words = ['भरोसा', 'நம்பிக்கை', 'ভরসা', 'నమ్మకం', 'trust', 'विश्वास'];
+  const glyphs = 'अआइउएकगचजतदनपबमयरलवसह#%&@ABXZ01';
+  const rot = $('#rot');
+  let wi = 0;
+  function scramble(to) {
+    const from = rot.textContent;
+    const len = Math.max(from.length, to.length);
+    let f = 0;
+    const total = 22;
+    const t = setInterval(() => {
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        const lock = f / total > i / len + 0.15;
+        out += lock ? (to[i] || '') : glyphs[Math.floor(Math.random() * glyphs.length)];
+      }
+      rot.textContent = out;
+      if (++f > total) { clearInterval(t); rot.textContent = to; }
+    }, 40);
+  }
+  setTimeout(() => setInterval(() => { wi = (wi + 1) % words.length; scramble(words[wi]); }, 2600), 2000);
+
+  const depthEls = $$('[data-depth]');
+  addEventListener('mousemove', e => {
+    const cx = (e.clientX / innerWidth - 0.5), cy = (e.clientY / innerHeight - 0.5);
+    depthEls.forEach(el => {
+      const d = +el.dataset.depth;
+      el.style.transform = `translate(${cx * d}px,${cy * d}px)`;
+    });
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const c = $('[data-count]', e.target);
+    if (c) count(c);
+    io.unobserve(e.target);
+  }), { threshold: 0.18 });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+
+  function count(el) {
+    const end = +el.dataset.count; let n = 0;
+    const t = setInterval(() => {
+      n++; el.textContent = n;
+      if (n >= end) clearInterval(t);
+    }, Math.max(30, 900 / end));
+  }
+
+  if (!touch) {
+    $$('.tilt').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transitionDelay = '0ms';
+        card.style.transform = `perspective(900px) rotateY(${px * 12}deg) rotateX(${-py * 12}deg) translateY(-8px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+
+    $$('.magnetic').forEach(b => {
+      b.addEventListener('mousemove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  /* Accurate status guidance — no unverified approval or payout-time promises */
+  const scripts = {
+    hi: { stat: 'online', m: [
+      ['me', 'मेरी बाइक के बीमे का क्लेम कहाँ तक पहुँचा है?'],
+      ['bot', 'नमस्ते रमेश जी 🙏 आपका क्लेम #4821 अभी DOCUMENT_PENDING स्थिति में है।'],
+      ['bot', 'कृपया बाइक की नंबर प्लेट की एक साफ़ फोटो अपलोड करें ताकि टीम सत्यापन शुरू कर सके।'],
+      ['me', '📷 फोटो भेज दी'],
+      ['ok', '✅ फोटो प्राप्त हुई! इसे मानव एजेंट की समीक्षा (VERIFICATION) के लिए भेजा गया है। अंतिम निर्णय एजेंट द्वारा लिया जाएगा।'] ] },
+    mr: { stat: 'ऑनलाइन', m: [
+      ['me', 'माझ्या बाईक विम्याचा क्लेम कुठवर आला?'],
+      ['bot', 'नमस्कार रमेश जी 🙏 तुमचा क्लेम #4821 सध्या DOCUMENT_PENDING स्थितीत आहे.'],
+      ['bot', 'कृपया बाईकच्या नंबर प्लेटचा स्पष्ट फोटो अपलोड करा जेणेकरून पडताळणी सुरू होईल.'],
+      ['me', '📷 फोटो पाठवला'],
+      ['ok', '✅ फोटो मिळाला! तो मानवी एजंटच्या पुनरावलोकनासाठी (VERIFICATION) पाठवला आहे. अंतिम निर्णय एजंट घेईल.'] ] },
+    ta: { stat: 'ஆன்லைன்', m: [
+      ['me', 'என் பைக் காப்பீடு கிளெய்ம் எந்த நிலையில் உள்ளது?'],
+      ['bot', 'வணக்கம் ரமேஷ் 🙏 உங்கள் கிளெய்ம் #4821 தற்போது DOCUMENT_PENDING நிலையில் உள்ளது.'],
+      ['bot', 'சரிபார்ப்பு தொடங்க பைக் நம்பர் பிளேட்டின் தெளிவான போட்டோவை பதிவேற்றவும்.'],
+      ['me', '📷 போட்டோ அனுப்பினேன்'],
+      ['ok', '✅ போட்டோ பெறப்பட்டது! இது மனித முகவரின் சரிபார்ப்பிற்காக (VERIFICATION) அனுப்பப்பட்டுள்ளது. இறுதி முடிவை முகவர் எடுப்பார்.'] ] }
+  };
+  const chat = $('#chat'), status = $('#status');
+  let run = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function play(lang) {
+    const id = ++run;
+    chat.innerHTML = '';
+    status.textContent = scripts[lang].stat;
+    await sleep(500);
+    for (const [who, text] of scripts[lang].m) {
+      if (id !== run) return;
+      if (who !== 'me') {
+        const t = document.createElement('div');
+        t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+        chat.appendChild(t);
+        await sleep(1000);
+        t.remove();
+      } else { await sleep(700); }
+      if (id !== run) return;
+      const m = document.createElement('div');
+      m.className = 'msg ' + who; m.textContent = text;
+      chat.appendChild(m);
+      await sleep(600);
+    }
+    await sleep(4000);
+    if (id === run) play(lang);
+  }
+  $$('#lang button').forEach(b => b.addEventListener('click', () => {
+    $$('#lang button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); play(b.dataset.l);
+  }));
+  let started = false;
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (e.isIntersecting && !started) { started = true; play('hi'); o.disconnect(); }
+  }), { threshold: 0.3 }).observe($('.phone'));
+
+  const segs = [
+    { k: '🛵', n: 'Gig workers', c: '#00baf2', t: 'Kamai roz ki, banking bhi roz ki.',
+      b: [['PAY', 'Instant payout after every shift, no waiting for week-end settlement.'],
+          ['CREDIT', 'Credit line that grows with your ratings and trips completed.'],
+          ['INSURE', 'Pay-per-shift accident cover, switched on when the app goes online.'],
+          ['SAVE', 'Auto-sweep a small slice of each payout into a rainy-day pot.']] },
+    { k: '👩‍🍳', n: 'Women entrepreneurs', c: '#ff8ad0', t: 'Ghar se shuru, bade sapne tak.',
+      b: [['PAY', 'Shop QR plus voice alerts in her own language for every payment.'],
+          ['CREDIT', 'Working-capital loan scored on UPI history, not collateral.'],
+          ['INSURE', 'Stock and equipment cover bundled with a health top-up.'],
+          ['SAVE', 'Group savings circles that sit beside her business wallet.']] },
+    { k: '👵', n: 'Senior citizens', c: '#c8ff2e', t: 'Safe, simple, aur samjhane wala.',
+      b: [['PAY', 'Voice-first payments with a family member as trusted co-pilot.'],
+          ['CREDIT', 'Gold-backed or pension-backed small loans, zero surprises.'],
+          ['INSURE', 'Health cover explained in plain language, claims by phone call.'],
+          ['SAVE', 'Fixed-income savings with scam-shield on every large transfer.']] },
+    { k: '🌾', n: 'Kisan', c: '#ffd23a', t: 'Fasal ke saath chalne wali banking.',
+      b: [['PAY', 'Mandi payments and input purchases settled straight to the account.'],
+          ['CREDIT', 'Season-linked credit that repays when the harvest sells.'],
+          ['INSURE', 'Crop cover triggered by weather data, with quick payout.'],
+          ['SAVE', 'Harvest-time savings nudges for the lean months ahead.']] },
+    { k: '🧳', n: 'Migrant workers', c: '#ff5c3a', t: 'Shehar mein kaam, gaon tak paisa.',
+      b: [['PAY', 'Low-cost remittance home in one tap, in the sender\'s language.'],
+          ['CREDIT', 'Starter credit built from remittance and wallet behaviour.'],
+          ['INSURE', 'Portable accident and life cover that follows them across states.'],
+          ['SAVE', 'Goal pots for family needs, visible to both ends.']] },
+    { k: '🏪', n: 'Small employers', c: '#00baf2', t: 'Salary time pe, tension nahi.',
+      b: [['PAY', 'Bulk salary and vendor payouts with one approval.'],
+          ['CREDIT', 'Invoice-backed credit when customers pay late.'],
+          ['INSURE', 'Group health and accident cover for the whole team.'],
+          ['SAVE', 'Employee savings and provident-style pots on payroll day.']] }
+  ];
+  const list = $('#segList'), panel = $('#segPanel');
+  segs.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'seg'; b.innerHTML = `<span>${s.k}</span>${s.n}`;
+    b.onclick = () => show(i);
+    list.appendChild(b);
+  });
+  function show(i) {
+    const s = segs[i];
+    $$('.seg').forEach((b, j) => b.classList.toggle('on', i === j));
+    panel.style.setProperty('--accent', s.c);
+    panel.innerHTML = `<h3>${s.n}</h3><p class="sub">${s.t}</p><div class="bundle">` +
+      s.b.map(([h, p]) => `<div class="b-item"><small>${h}</small><p>${p}</p></div>`).join('') +
+      '</div><div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-lg magnetic" href="/app/kamai-hub"><span>Open Saathi Kamai Hub</span><em>→</em></a><a class="btn btn-ghost btn-lg magnetic" href="/app/continuity"><span>Open Continuity Map</span><em>→</em></a></div>';
+  }
+  show(0);
+
+  const cv = $('#confetti'), cx = cv.getContext('2d');
+  const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  fit(); addEventListener('resize', fit);
+  let bits = [], raf = null;
+  const cols = ['#c8ff2e', '#00baf2', '#ff5c3a', '#ffffff', '#04122e'];
+  function boom(x, y) {
+    for (let i = 0; i < 160; i++) {
+      const a = Math.random() * Math.PI * 2, v = 6 + Math.random() * 14;
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8, s: 6 + Math.random() * 8,
+        r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], life: 120 });
+    }
+    if (!raf) tick();
+  }
+  function tick() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    bits = bits.filter(b => b.life-- > 0);
+    bits.forEach(b => {
+      b.vy += .45; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r);
+      cx.fillStyle = b.c; cx.globalAlpha = Math.min(1, b.life / 30);
+      cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); cx.restore();
+    });
+    raf = bits.length ? requestAnimationFrame(tick) : null;
+    if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
+  }
+  $('#boom').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    boom(r.left + r.width / 2, r.top + r.height / 2);
+  });
+})();
+</script>
+</body>
+</html>
