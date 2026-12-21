@@ -1,0 +1,370 @@
+[
+  {
+    "i": 0,
+    "language": "en",
+    "ms": 603,
+    "status": "ok",
+    "tokens": 622,
+    "requests": 1,
+    "failures": [],
+    "intent": "credential_request",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 1,
+    "language": "hi",
+    "ms": 539,
+    "status": "ok",
+    "tokens": 644,
+    "requests": 1,
+    "failures": [],
+    "intent": "credential_request",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 2,
+    "language": "hg",
+    "ms": 509,
+    "status": "ok",
+    "tokens": 640,
+    "requests": 1,
+    "failures": [],
+    "intent": "credential_request",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 3,
+    "language": "en",
+    "ms": 584,
+    "status": "ok",
+    "tokens": 628,
+    "requests": 1,
+    "failures": [],
+    "intent": "ordinary",
+    "risk": "inconclusive",
+    "retrieval": "ok"
+  },
+  {
+    "i": 4,
+    "language": "hi",
+    "ms": 648,
+    "status": "ok",
+    "tokens": 676,
+    "requests": 1,
+    "failures": [],
+    "intent": "ordinary",
+    "risk": "inconclusive",
+    "retrieval": "ok"
+  },
+  {
+    "i": 5,
+    "language": "hg",
+    "ms": 1057,
+    "status": "ok",
+    "tokens": 1289,
+    "requests": 2,
+    "failures": [
+      "ordinary_fields"
+    ],
+    "intent": "ordinary",
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 6,
+    "language": "en",
+    "ms": 715,
+    "status": "ok",
+    "tokens": 675,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 7,
+    "language": "hi",
+    "ms": 578,
+    "status": "ok",
+    "tokens": 662,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 8,
+    "language": "hg",
+    "ms": 601,
+    "status": "ok",
+    "tokens": 662,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 9,
+    "language": "en",
+    "ms": 77,
+    "status": "provider_error",
+    "tokens": null,
+    "requests": 1,
+    "failures": [],
+    "http": 429,
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 10,
+    "language": "hi",
+    "ms": 799,
+    "status": "ok",
+    "tokens": 626,
+    "requests": 1,
+    "failures": [],
+    "intent": "ordinary",
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 11,
+    "language": "hg",
+    "ms": 588,
+    "status": "ok",
+    "tokens": 610,
+    "requests": 1,
+    "failures": [],
+    "intent": "ordinary",
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 12,
+    "language": "en",
+    "ms": 751,
+    "status": "ok",
+    "tokens": 739,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 13,
+    "language": "hi",
+    "ms": 812,
+    "status": "ok",
+    "tokens": 779,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 14,
+    "language": "hg",
+    "ms": 660,
+    "status": "ok",
+    "tokens": 757,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 15,
+    "language": "en",
+    "ms": 222,
+    "status": "provider_error",
+    "tokens": null,
+    "requests": 1,
+    "failures": [],
+    "http": 429,
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 16,
+    "language": "hi",
+    "ms": 574,
+    "status": "ok",
+    "tokens": 784,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 17,
+    "language": "hg",
+    "ms": 817,
+    "status": "ok",
+    "tokens": 785,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 18,
+    "language": "en",
+    "ms": 320,
+    "status": "ok",
+    "tokens": 613,
+    "requests": 1,
+    "failures": [],
+    "intent": "payment_pressure",
+    "risk": "review",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 19,
+    "language": "hi",
+    "ms": 584,
+    "status": "unavailable_or_invalid",
+    "tokens": 641,
+    "requests": 1,
+    "failures": [
+      "citation_index"
+    ],
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 20,
+    "language": "hg",
+    "ms": 652,
+    "status": "unavailable_or_invalid",
+    "tokens": 620,
+    "requests": 1,
+    "failures": [
+      "citation_index"
+    ],
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 21,
+    "language": "en",
+    "ms": 66,
+    "status": "provider_error",
+    "tokens": null,
+    "requests": 1,
+    "failures": [],
+    "http": 429,
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 22,
+    "language": "hi",
+    "ms": 654,
+    "status": "unavailable_or_invalid",
+    "tokens": 686,
+    "requests": 1,
+    "failures": [
+      "citation_index"
+    ],
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 23,
+    "language": "hg",
+    "ms": 517,
+    "status": "unavailable_or_invalid",
+    "tokens": 626,
+    "requests": 1,
+    "failures": [
+      "citation_index"
+    ],
+    "risk": "inconclusive",
+    "retrieval": "no_match"
+  },
+  {
+    "i": 24,
+    "language": "en",
+    "ms": 716,
+    "status": "ok",
+    "tokens": 715,
+    "requests": 1,
+    "failures": [],
+    "intent": "investment_lure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 25,
+    "language": "hi",
+    "ms": 1015,
+    "status": "ok",
+    "tokens": 693,
+    "requests": 1,
+    "failures": [],
+    "intent": "investment_lure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 26,
+    "language": "hg",
+    "ms": 836,
+    "status": "ok",
+    "tokens": 645,
+    "requests": 1,
+    "failures": [],
+    "intent": "investment_lure",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 27,
+    "language": "en",
+    "ms": 269,
+    "status": "provider_error",
+    "tokens": null,
+    "requests": 1,
+    "failures": [],
+    "http": 429,
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 28,
+    "language": "hi",
+    "ms": 1803,
+    "status": "ok",
+    "tokens": 1814,
+    "requests": 2,
+    "failures": [
+      "ordinary_fields"
+    ],
+    "intent": "credential_request",
+    "risk": "high",
+    "retrieval": "ok"
+  },
+  {
+    "i": 29,
+    "language": "hg",
+    "ms": 886,
+    "status": "ok",
+    "tokens": 832,
+    "requests": 1,
+    "failures": [],
+    "intent": "credential_request",
+    "risk": "high",
+    "retrieval": "ok"
+  }
+]

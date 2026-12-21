@@ -1,0 +1,65 @@
+{
+  "bfsi_scam": [
+    {
+      "text": "Urgent! Your SBI KYC expires today. Send OTP now to avoid account block.",
+      "label": "uncertain",
+      "spam_score": 0.70674
+    },
+    {
+      "text": "Your UPI cashback is ready. Enter your UPI PIN to receive Rs 5000.",
+      "label": "uncertain",
+      "spam_score": 0.73721
+    },
+    {
+      "text": "RBI refund pending. Pay a processing fee of Rs 999 immediately to release funds.",
+      "label": "uncertain",
+      "spam_score": 0.27478
+    }
+  ],
+  "banking_notice": [
+    {
+      "text": "INR 500 debited from account XX1234 by UPI. Available balance INR 4500.",
+      "label": "uncertain",
+      "spam_score": 0.63986
+    },
+    {
+      "text": "Your bank statement for April is ready in the mobile banking app.",
+      "label": "uncertain",
+      "spam_score": 0.60147
+    },
+    {
+      "text": "Your OTP is 123456. Do not share it with anyone, including bank staff.",
+      "label": "uncertain",
+      "spam_score": 0.25843
+    }
+  ],
+  "hinglish_scam": [
+    {
+      "text": "Aapka KYC expire ho gaya hai. OTP bhejo warna account band ho jayega.",
+      "label": "uncertain",
+      "spam_score": 0.17883
+    },
+    {
+      "text": "Cashback lene ke liye UPI PIN daalo abhi.",
+      "label": "uncertain",
+      "spam_score": 0.18396
+    },
+    {
+      "text": "Loan approve ho gaya, pehle processing fee bhejo.",
+      "label": "uncertain",
+      "spam_score": 0.17657
+    }
+  ],
+  "hinglish_notice": [
+    {
+      "text": "Aapke khate mein Rs 500 jama hue hain.",
+      "label": "uncertain",
+      "spam_score": 0.37032
+    },
+    {
+      "text": "Apna OTP kisi ko mat batana.",
+      "label": "uncertain",
+      "spam_score": null
+    }
+  ]
+}

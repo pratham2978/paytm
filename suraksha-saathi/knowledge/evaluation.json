@@ -1,0 +1,239 @@
+[
+  {
+    "language": "en",
+    "query": "Seller was sent a payment receipt but the bank shows no deposit",
+    "expected": "settlement proof",
+    "found": [
+      "settlement",
+      "proof"
+    ],
+    "hit": true,
+    "ms": 35
+  },
+  {
+    "language": "en",
+    "query": "A stranger wants my OTP over the phone",
+    "expected": "otp",
+    "found": [
+      "otp"
+    ],
+    "hit": true,
+    "ms": 43
+  },
+  {
+    "language": "en",
+    "query": "Caller claiming to be DoT says my number will be disconnected",
+    "expected": "telecom report",
+    "found": [
+      "telecom",
+      "report"
+    ],
+    "hit": true,
+    "ms": 43
+  },
+  {
+    "language": "en",
+    "query": "A trading platform guarantees a profit with no risk",
+    "expected": "investment",
+    "found": [
+      "investment"
+    ],
+    "hit": true,
+    "ms": 47
+  },
+  {
+    "language": "en",
+    "query": "Where should I complain if my UPI payment is stuck?",
+    "expected": "dispute",
+    "found": [
+      "dispute"
+    ],
+    "hit": true,
+    "ms": 57
+  },
+  {
+    "language": "hi",
+    "query": "पुलिस ने वीडियो कॉल पर पैसे मांगे और गिरफ्तारी की धमकी दी",
+    "expected": "arrest arrest-report",
+    "found": [
+      "arrest",
+      "arrest-report"
+    ],
+    "hit": true,
+    "ms": 39
+  },
+  {
+    "language": "hi",
+    "query": "क्या मैं किसी के साथ ओटीपी साझा करूं",
+    "expected": "otp",
+    "found": [
+      "otp"
+    ],
+    "hit": true,
+    "ms": 55
+  },
+  {
+    "language": "hi",
+    "query": "केवाईसी के लिए बैंक से किस नंबर पर संपर्क करूं",
+    "expected": "kyc",
+    "found": [
+      "kyc"
+    ],
+    "hit": true,
+    "ms": 41
+  },
+  {
+    "language": "hi",
+    "query": "कर्ज देने से पहले शुल्क मांगना सही है क्या",
+    "expected": "loan",
+    "found": [
+      "loan"
+    ],
+    "hit": true,
+    "ms": 45
+  },
+  {
+    "language": "hi",
+    "query": "भुगतान की रसीद नकली हो सकती है क्या",
+    "expected": "proof settlement",
+    "found": [
+      "proof",
+      "settlement"
+    ],
+    "hit": true,
+    "ms": 44
+  },
+  {
+    "language": "mix",
+    "query": "paise lene ke liye QR scan karna safe hai kya",
+    "expected": "receive request",
+    "found": [
+      "receive",
+      "request"
+    ],
+    "hit": true,
+    "ms": 44
+  },
+  {
+    "language": "mix",
+    "query": "unknown loan app processing fee maang raha hai",
+    "expected": "loan",
+    "found": [
+      "loan"
+    ],
+    "hit": true,
+    "ms": 43
+  },
+  {
+    "language": "mix",
+    "query": "police bol rahi hai digital arrest se bachne ke liye transfer karo",
+    "expected": "arrest arrest-report",
+    "found": [
+      "arrest",
+      "arrest-report"
+    ],
+    "hit": true,
+    "ms": 32
+  },
+  {
+    "language": "mix",
+    "query": "UPI ID verify kaise karu payment se pehle",
+    "expected": "payee",
+    "found": [
+      "payee"
+    ],
+    "hit": true,
+    "ms": 30
+  },
+  {
+    "language": "mix",
+    "query": "paisa chala gaya cybercrime report kaha kare",
+    "expected": "recovery bank",
+    "found": [
+      "recovery",
+      "bank"
+    ],
+    "hit": true,
+    "ms": 31
+  },
+  {
+    "language": "negative",
+    "query": "Explain a QR menu at a restaurant",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 29
+  },
+  {
+    "language": "negative",
+    "query": "आज मौसम कैसा है",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 12
+  },
+  {
+    "language": "negative",
+    "query": "payment of income tax due date",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 16
+  },
+  {
+    "language": "negative",
+    "query": "kya aaj chutti hai",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 15
+  },
+  {
+    "language": "negative",
+    "query": "best camera for taking pictures",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 6
+  },
+  {
+    "language": "negative",
+    "query": "I forgot my email login",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 10
+  },
+  {
+    "language": "negative",
+    "query": "movie ticket refund policy",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 4
+  },
+  {
+    "language": "negative",
+    "query": "How can I improve my cricket score?",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 12
+  },
+  {
+    "language": "negative",
+    "query": "किताब कहाँ मिलेगी",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 14
+  },
+  {
+    "language": "negative",
+    "query": "Do banks open on Saturdays?",
+    "expected": "",
+    "found": [],
+    "hit": true,
+    "ms": 16
+  }
+]
