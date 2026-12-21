@@ -1,0 +1,218 @@
+[
+  {
+    "kind": "plain",
+    "edited": true,
+    "claim": true,
+    "alert": true,
+    "regions": [
+      {
+        "x": 22.236842105263158,
+        "y": 42.98245614035088,
+        "w": 25.92105263157895,
+        "h": 11.228070175438596,
+        "reason": "A rectangular contrast boundary surrounds text within a line. Text height differs from neighboring words. Baseline differs from adjacent words.",
+        "correlated": true
+      }
+    ],
+    "missing": [],
+    "amount": [
+      "INR 5416.80"
+    ],
+    "iou": 0.9793781725888326
+  },
+  {
+    "kind": "compressed",
+    "edited": true,
+    "claim": true,
+    "alert": true,
+    "regions": [
+      {
+        "x": 22.236842105263158,
+        "y": 42.98245614035088,
+        "w": 26.05263157894737,
+        "h": 11.403508771929825,
+        "reason": "A rectangular contrast boundary surrounds text within a line. Text height differs from neighboring words. Baseline differs from adjacent words.",
+        "correlated": true
+      }
+    ],
+    "missing": [],
+    "amount": [
+      "INR 516.80"
+    ],
+    "iou": 0.9594405594405596
+  },
+  {
+    "kind": "resized",
+    "edited": true,
+    "claim": true,
+    "alert": true,
+    "regions": [
+      {
+        "x": 23.294117647058822,
+        "y": 42.94670846394985,
+        "w": 25.88235294117647,
+        "h": 11.285266457680251,
+        "reason": "A rectangular contrast boundary surrounds text within a line. Text height differs from neighboring words. Baseline differs from adjacent words.",
+        "correlated": true
+      },
+      {
+        "x": 3.5294117647058822,
+        "y": 45.141065830721004,
+        "w": 10.823529411764707,
+        "h": 5.956112852664577,
+        "reason": "Baseline differs from adjacent words.",
+        "correlated": false
+      },
+      {
+        "x": 14.352941176470589,
+        "y": 45.45454545454545,
+        "w": 9.176470588235293,
+        "h": 5.6426332288401255,
+        "reason": "Baseline differs from adjacent words.",
+        "correlated": false
+      }
+    ],
+    "missing": [
+      "Transaction reference"
+    ],
+    "amount": [
+      "INR 51"
+    ],
+    "iou": 0.9733284611877703
+  },
+  {
+    "kind": "dark",
+    "edited": true,
+    "claim": true,
+    "alert": true,
+    "regions": [
+      {
+        "x": 22.236842105263158,
+        "y": 42.98245614035088,
+        "w": 25.92105263157895,
+        "h": 11.228070175438596,
+        "reason": "A rectangular contrast boundary surrounds text within a line. Text height differs from neighboring words. Baseline differs from adjacent words.",
+        "correlated": true
+      }
+    ],
+    "missing": [],
+    "amount": [
+      "INR 5416.80"
+    ],
+    "iou": 0.9793781725888326
+  },
+  {
+    "kind": "badge",
+    "edited": true,
+    "claim": true,
+    "alert": false,
+    "regions": [
+      {
+        "x": 47.89473684210526,
+        "y": 16.140350877192983,
+        "w": 21.18421052631579,
+        "h": 8.596491228070175,
+        "reason": "A rectangular contrast boundary surrounds text within a line.",
+        "correlated": false
+      }
+    ],
+    "missing": [],
+    "amount": [
+      "INR 516.80"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "faded",
+    "edited": true,
+    "claim": true,
+    "alert": false,
+    "regions": [],
+    "missing": [],
+    "amount": [
+      "INR 516.80"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "plain",
+    "edited": false,
+    "claim": true,
+    "alert": false,
+    "regions": [],
+    "missing": [],
+    "amount": [
+      "INR 413.50"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "compressed",
+    "edited": false,
+    "claim": true,
+    "alert": false,
+    "regions": [],
+    "missing": [],
+    "amount": [
+      "INR 413.50"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "resized",
+    "edited": false,
+    "claim": true,
+    "alert": false,
+    "regions": [],
+    "missing": [],
+    "amount": [
+      "INR 413.50"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "dark",
+    "edited": false,
+    "claim": true,
+    "alert": false,
+    "regions": [],
+    "missing": [],
+    "amount": [
+      "INR 413.50"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "badge",
+    "edited": false,
+    "claim": true,
+    "alert": false,
+    "regions": [
+      {
+        "x": 47.89473684210526,
+        "y": 16.140350877192983,
+        "w": 21.18421052631579,
+        "h": 8.596491228070175,
+        "reason": "A rectangular contrast boundary surrounds text within a line.",
+        "correlated": false
+      }
+    ],
+    "missing": [],
+    "amount": [
+      "INR 413.50"
+    ],
+    "iou": 0
+  },
+  {
+    "kind": "faded",
+    "edited": false,
+    "claim": true,
+    "alert": false,
+    "regions": [],
+    "missing": [],
+    "amount": [
+      "INR 413.50"
+    ],
+    "iou": 0
+  }
+]
